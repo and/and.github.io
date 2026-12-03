@@ -4,7 +4,7 @@ title: "How to roast peanuts in the oven (perfectly) and rescue soggy ones"
 date: 2026-10-05
 categories:
   - cooking
-permalink: /cooking/roasting-peanuts/
+permalink: /food/roasting-peanuts/
 excerpt: Roast raw peanuts at 175°C for 11 minutes, with a built-in timer. Plus how to cool them, and how to re-crisp soggy ones.
 ---
 
