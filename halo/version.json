@@ -1,8 +1,8 @@
 {
   "android": {
-    "version": "2.8.14",
-    "build": 44,
-    "notes": "Travelling now clears itself when you stop moving. Lunch and sleep events in your calendar show as a status, and meeting titles are never shared."
+    "version": "2.8.15",
+    "build": 45,
+    "notes": "Contact names are now always put back exactly as they were. A status that fails to send is retried, and logging out or deleting your account clears your status for everyone."
   },
   "ios": {
     "version": "2.8.12",
