@@ -5,9 +5,9 @@
     "notes": "Contact names are now always put back exactly as they were. A status that fails to send is retried, and logging out or deleting your account clears your status for everyone."
   },
   "ios": {
-    "version": "2.8.12",
-    "build": 47,
+    "version": "2.8.15",
+    "build": 48,
     "url": "itms-beta://",
-    "notes": "Travelling now clears itself when you stop moving, and no longer uses location. Lunch and sleep events in your calendar show as a status, and meeting titles are never shared."
+    "notes": "Contact names are now always put back exactly as they were. A status that fails to send is retried, and logging out or deleting your account clears your status for everyone."
   }
 }
