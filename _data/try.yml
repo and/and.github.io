@@ -1,4 +1,7 @@
 # Things to try, shown at the top of the home page. Each card links straight to the tool.
+- name: Sandpaper
+  line: Small fixes for rough spots on websites.
+  url: /utilities/sandpaper/
 - name: Scattered Notes
   line: Capture first, let the dashboard organise.
   url: /scattered-notes/
