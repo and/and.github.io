@@ -28,26 +28,28 @@ Take turns joining two dots. Close a box to win it and go again. I'm blue. The b
   <style>
     /* pencil on graph paper: graphite ink, two coloured pencils, hand-drawn edges */
     .dab { --dab-ink:#3a3a3a; --dab-soft:#9a958c; --dab-you:#c8551b; --dab-cpu:#1f68b5;
-           display:flex; flex-direction:column; align-items:center; gap:10px;
-           margin:8px 0 24px; padding:8px 0 18px; color:var(--dab-ink);
-           font-family:"Caveat","Segoe Print","Comic Sans MS",cursive; font-size:23px; line-height:1.2;
+           display:flex; flex-direction:column; align-items:center; gap:2px;
+           margin:0 0 24px; padding:0 0 18px; color:var(--dab-ink);
+           font-family:"Caveat","Segoe Print","Comic Sans MS",cursive; font-size:21px; line-height:1.2;
            }
     /* dark mode: lighter pencil colours on the dark page */
     @media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .dab { --dab-ink:#e6e3dc; --dab-soft:#76726a; --dab-you:#f08a55; --dab-cpu:#7aa8ff; } }
     :root[data-theme="dark"] .dab { --dab-ink:#e6e3dc; --dab-soft:#76726a; --dab-you:#f08a55; --dab-cpu:#7aa8ff; }
     .dab p { margin:0; }
-    .dab-bar { display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:center; }
-    .dab-name { display:flex; align-items:baseline; gap:8px; }
+    .dab-bar { display:flex; gap:4px 16px; align-items:baseline; flex-wrap:wrap; justify-content:center; }
     .dab input, .dab select, .dab button { font:inherit; color:var(--dab-ink); background:transparent; }
-    .dab input { width:8em; padding:0 4px; border:0; border-bottom:2px solid var(--dab-ink); border-radius:0 0 40px 6px/0 0 4px 3px; }
-    .dab input:focus { outline:none; border-bottom-color:var(--dab-you); }
-    .dab select, .dab button { padding:2px 14px; border:2px solid var(--dab-ink); border-radius:14px 4px 12px 5px/5px 12px 4px 14px; }
+    /* the name is typed where it shows, beside the score; the field grows with the name */
+    .dab input { width:5.5em; field-sizing:content; min-width:3em; max-width:9em; padding:0 2px; color:var(--dab-you); border:0; border-bottom:2px dashed var(--dab-soft); border-radius:0; }
+    @supports (field-sizing:content) { .dab input { width:auto; } }
+    .dab input::placeholder { color:var(--dab-you); opacity:.6; }
+    .dab input:focus { outline:none; border-bottom:2px solid var(--dab-you); }
+    .dab select, .dab button { padding:0 10px; border:2px solid var(--dab-ink); border-radius:14px 4px 12px 5px/5px 12px 4px 14px; }
     .dab button { cursor:pointer; transition:transform .15s; }
     .dab button:hover { transform:rotate(-2deg); }
     .dab select:focus-visible, .dab button:focus-visible { outline:2px dashed var(--dab-you); outline-offset:3px; }
     .dab-score b { font-size:1.5em; font-weight:700; }
     .dab-you { color:var(--dab-you); } .dab-cpu { color:var(--dab-cpu); }
-    .dab-status { min-height:1.3em; font-weight:700; }
+    .dab-status { min-height:1.2em; margin-bottom:4px; font-size:.9em; font-weight:700; }
     .dab svg { max-width:100%; height:auto; touch-action:manipulation; overflow:visible; }
     .dab .edge, .dab .edge2 { fill:none; stroke-linecap:round; }
     .dab .edge.free { stroke:var(--dab-soft); stroke-width:3.4; stroke-dasharray:1 12; }
@@ -60,13 +62,12 @@ Take turns joining two dots. Close a box to win it and go again. I'm blue. The b
     .dab .lbl.you { fill:var(--dab-you); } .dab .lbl.cpu { fill:var(--dab-cpu); }
     .dab .dot { fill:var(--dab-ink); }
   </style>
-  <label class="dab-name">Your name <input id="dab-name" maxlength="20" placeholder="You" autocomplete="off"></label>
   <div class="dab-bar">
-    <span class="dab-score dab-you"><span id="dab-you-name">You</span> <b id="dab-sy">0</b></span>
+    <span class="dab-score dab-you"><input id="dab-name" maxlength="20" placeholder="Your name" aria-label="Your name" autocomplete="off"> <b id="dab-sy">0</b></span>
     <span class="dab-score dab-cpu">ānand <b id="dab-sc">0</b></span>
     <select id="dab-level" aria-label="Difficulty">
-      <option value="hard">Hard (plans chains)</option>
-      <option value="easy">Easy (greedy)</option>
+      <option value="hard">Hard</option>
+      <option value="easy">Easy</option>
     </select>
     <button id="dab-reset" type="button">New game</button>
   </div>
@@ -152,7 +153,7 @@ let taken, owner, boxOwner, turn, over, lastEdge, busy;
 // window height allow, up to 12 by 8.
 const cellPx = () => svg.parentElement.clientWidth < 480 ? 54 : 64;
 function fitBoard() {
-  const cell = cellPx(), w = svg.parentElement.clientWidth, h = window.innerHeight - 250;
+  const cell = cellPx(), w = svg.parentElement.clientWidth, h = window.innerHeight - 190;
   const fit = (px,lo,hi) => Math.max(lo, Math.min(hi, Math.floor((px - 0.6*cell)/cell)));
   return [fit(h,3,8), fit(w,3,12)];
 }
@@ -291,7 +292,7 @@ const NAME_KEY = 'and-log-dab-name', nameInput = $('dab-name');
 const playerName = () => nameInput.value.trim() || 'You';
 const initial = () => [...playerName()][0].toUpperCase();
 try { nameInput.value = localStorage.getItem(NAME_KEY) || ''; } catch (err) {}
-function showName() { $('dab-you-name').textContent = playerName(); render(); }
+function showName() { render(); }
 nameInput.addEventListener('input', () => {
   try { localStorage.setItem(NAME_KEY, nameInput.value.trim()); } catch (err) {}
   showName();
