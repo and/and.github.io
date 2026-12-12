@@ -55,9 +55,10 @@ A few rules every tweak follows:
 
 Sandpaper is free and open source under the MIT licence.
 
-- **Install:** download the latest release from
-  [GitHub](https://github.com/and/sandpaper-extension/releases/latest) and load it in Chrome. It
-  is also in review for the Chrome Web Store.
+- **Install:** add it to Chrome from the
+  [Chrome Web Store](https://chromewebstore.google.com/detail/sandpaper/cfemhneajiookgfedbcmelohbfdpgnjg).
+  You can also download the latest release from
+  [GitHub](https://github.com/and/sandpaper-extension/releases/latest) and load it yourself.
 - **See every tweak, before and after:** the
   [Sandpaper gallery](https://and.github.io/sandpaper-extension/).
 
