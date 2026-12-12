@@ -19,9 +19,9 @@ This is my log book, where I write up what I learn, build, and discover.
 
 ## Play me at Dots and Boxes
 
-Take turns joining two dots. Close a box to win it and go again. I'm blue.
+Take turns joining two dots. Close a box to win it and go again. I'm blue. The board fills your screen, so a bigger window gives a longer game.
 
-<div class="dab">
+<div class="dab wide">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap">
@@ -48,13 +48,13 @@ Take turns joining two dots. Close a box to win it and go again. I'm blue.
     .dab-score b { font-size:1.5em; font-weight:700; }
     .dab-you { color:var(--dab-you); } .dab-cpu { color:var(--dab-cpu); }
     .dab-status { min-height:1.3em; font-weight:700; }
-    .dab svg { width:min(84vw,340px); height:auto; touch-action:manipulation; overflow:visible; }
+    .dab svg { max-width:100%; height:auto; touch-action:manipulation; overflow:visible; }
     .dab .edge, .dab .edge2 { fill:none; stroke-linecap:round; }
-    .dab .edge.free { stroke:var(--dab-soft); stroke-width:2.2; stroke-dasharray:1 8; }
-    .dab .edge.free.hover { stroke:var(--dab-ink); stroke-width:3; stroke-dasharray:none; opacity:.45; }
-    .dab .edge.you { stroke:var(--dab-you); stroke-width:4.5; } .dab .edge.cpu { stroke:var(--dab-cpu); stroke-width:4.5; }
-    .dab .edge.last { stroke-width:6.5; }
-    .dab .edge2 { stroke-width:1.6; opacity:.55; } .dab .edge2.you { stroke:var(--dab-you); } .dab .edge2.cpu { stroke:var(--dab-cpu); }
+    .dab .edge.free { stroke:var(--dab-soft); stroke-width:3.4; stroke-dasharray:1 12; }
+    .dab .edge.free.hover { stroke:var(--dab-ink); stroke-width:5; stroke-dasharray:none; opacity:.45; }
+    .dab .edge.you { stroke:var(--dab-you); stroke-width:7; } .dab .edge.cpu { stroke:var(--dab-cpu); stroke-width:7; }
+    .dab .edge.last { stroke-width:10.5; }
+    .dab .edge2 { stroke-width:2.6; opacity:.55; } .dab .edge2.you { stroke:var(--dab-you); } .dab .edge2.cpu { stroke:var(--dab-cpu); }
     .dab .box { opacity:.8; }
     .dab .lbl { font:700 56px "Caveat","Segoe Print",cursive; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
     .dab .lbl.you { fill:var(--dab-you); } .dab .lbl.cpu { fill:var(--dab-cpu); }
@@ -65,93 +65,120 @@ Take turns joining two dots. Close a box to win it and go again. I'm blue.
     <span class="dab-score dab-you"><span id="dab-you-name">You</span> <b id="dab-sy">0</b></span>
     <span class="dab-score dab-cpu">ānand <b id="dab-sc">0</b></span>
     <select id="dab-level" aria-label="Difficulty">
-      <option value="hard">Hard (perfect play)</option>
+      <option value="hard">Hard (plans chains)</option>
       <option value="easy">Easy (greedy)</option>
     </select>
     <button id="dab-reset" type="button">New game</button>
   </div>
   <div class="dab-status" id="dab-status"></div>
-  <svg id="dab-board" viewBox="0 0 280 280" role="img" aria-label="Dots and boxes board"></svg>
+  <svg id="dab-board" viewBox="0 0 360 360" role="img" aria-label="Dots and boxes board"></svg>
 </div>
 
 <script>
 (function(){
 /* ---------- Board model ----------
-   3x3 dots -> 2x2 boxes -> 12 edges, stored as bits of a 12-bit mask.
-   Horizontal edge H(r,c): bit r*2+c      (r 0..2, c 0..1)  -> bits 0..5
-   Vertical   edge V(r,c): bit 6+r*3+c    (r 0..1, c 0..2)  -> bits 6..11   */
-const H = (r,c) => r*2+c, V = (r,c) => 6+r*3+c;
-const BOX_MASKS = [];                       // bitmask of the 4 sides of each box
-for (let r=0;r<2;r++) for (let c=0;c<2;c++)
-  BOX_MASKS.push([H(r,c),H(r+1,c),V(r,c),V(r,c+1)].reduce((m,e)=>m|1<<e,0));
-const FULL = (1<<12)-1;
-
-// How many boxes does drawing edge e close, given the current mask?
-function closed(mask, e) {
-  const after = mask | 1<<e; let n = 0;
-  for (const bm of BOX_MASKS) if ((bm>>e & 1) && (after & bm) === bm) n++;
-  return n;
-}
-
-/* ---------- Computer: perfect play via memoised negamax ----------
-   best(mask) = best (my boxes - opponent boxes) the player to move can still
-   achieve from this position. Only 2^12 = 4096 positions, so we solve it fully.
-   Closing a box keeps the turn (add gain, don't flip sign); otherwise the turn
-   passes (flip sign).                                                       */
-const memo = new Map();
-function best(mask) {
-  if (mask === FULL) return 0;
-  if (memo.has(mask)) return memo.get(mask);
-  let v = -99;
-  for (let e=0;e<12;e++) if (!(mask>>e & 1)) {
-    const g = closed(mask,e), nm = mask | 1<<e;
-    v = Math.max(v, g ? g + best(nm) : -best(nm));
+   R rows and C columns of boxes, chosen to fit the screen when a game starts.
+   Horizontal edge H(r,c): r*C+c            (r 0..R, c 0..C-1)
+   Vertical   edge V(r,c): HN+r*(C+1)+c     (r 0..R-1, c 0..C)
+   taken[e] is 1 when edge e is drawn.                                        */
+let R, C, HN, E, edgesOf, boxesOf;
+function setup(rows, cols) {
+  R = rows; C = cols; HN = (R+1)*C; E = HN + R*(C+1);
+  const H = (r,c) => r*C+c, V = (r,c) => HN+r*(C+1)+c;
+  edgesOf = []; boxesOf = Array.from({length:E}, () => []);
+  for (let r=0;r<R;r++) for (let c=0;c<C;c++) {
+    const sides = [H(r,c),H(r+1,c),V(r,c),V(r,c+1)];
+    sides.forEach(e => boxesOf[e].push(edgesOf.length));
+    edgesOf.push(sides);
   }
-  memo.set(mask, v); return v;
 }
-function moveValue(mask, e) {
-  const g = closed(mask,e), nm = mask | 1<<e;
-  return g ? g + best(nm) : -best(nm);
-}
-const free = mask => [...Array(12).keys()].filter(e => !(mask>>e & 1));
+const sidesDrawn = (t,b) => { let n=0; for (const e of edgesOf[b]) n+=t[e]; return n; };
+// How many boxes does drawing edge e close?
+function closes(t, e) { let n=0; for (const b of boxesOf[e]) if (sidesDrawn(t,b)===3) n++; return n; }
+// Does drawing edge e hand the other player a box (a box left with three sides)?
+const givesBox = (t,e) => boxesOf[e].some(b => sidesDrawn(t,b)===2);
+const freeEdges = t => { const a=[]; for (let e=0;e<E;e++) if (!t[e]) a.push(e); return a; };
 const pick = a => a[Math.floor(Math.random()*a.length)];
-
-function hardMove(mask) {
-  const fm = free(mask), vals = fm.map(e => moveValue(mask,e)), top = Math.max(...vals);
-  return pick(fm.filter((e,i) => vals[i] === top));        // random among equally good moves
+// Take every box that can be taken, one after another. Changes t; returns how many.
+function takeAll(t) {
+  let total=0, found=true;
+  while (found) { found=false; for (let e=0;e<E;e++) if (!t[e]) { const g=closes(t,e); if (g) { t[e]=1; total+=g; found=true; } } }
+  return total;
 }
-// Easy: take a box if possible; else avoid giving the opponent a 3-sided box; else random.
-function easyMove(mask) {
-  const fm = free(mask), take = fm.filter(e => closed(mask,e));
+// The fewest boxes the other player can take after any one move, and the moves that give that.
+function cheapest(t) {
+  let low=Infinity, moves=[];
+  for (const e of freeEdges(t)) {
+    const s=t.slice(); s[e]=1; const n=takeAll(s);
+    if (n<low) { low=n; moves=[e]; } else if (n===low) moves.push(e);
+  }
+  return { low, moves };
+}
+
+/* ---------- Computer ----------
+   Easy: take a box if possible; else avoid giving one away; else any move.
+   Hard: the same while safe moves remain. When none remain it gives away the shortest
+   chain, and when it takes a chain it may leave the last two boxes, so that the other
+   player has to open the next chain.                                        */
+function easyMove(t) {
+  const fm = freeEdges(t), take = fm.filter(e => closes(t,e));
   if (take.length) return pick(take);
-  const safe = fm.filter(e => !BOX_MASKS.some(bm => (bm>>e & 1) && popcount((mask|1<<e) & bm) === 3));
+  const safe = fm.filter(e => !givesBox(t,e));
   return pick(safe.length ? safe : fm);
 }
-const popcount = n => { let c=0; while(n){c+=n&1;n>>=1;} return c; };
+function hardMove(t) {
+  const fm = freeEdges(t), take = fm.filter(e => closes(t,e)), safe = fm.filter(e => !closes(t,e) && !givesBox(t,e));
+  if (take.length) {
+    if (safe.length || take.length>1 || closes(t,take[0])!==1) return pick(take);
+    const s=t.slice(), n=takeAll(s);
+    if (n===2 && s.includes(0) && cheapest(s).low>=3) {
+      // Two boxes left in this chain and only long chains after it: leave the two.
+      const next = boxesOf[take[0]].find(b => sidesDrawn(t,b)===2);
+      const far = next===undefined ? -1 : edgesOf[next].find(e => !t[e] && e!==take[0]);
+      if (far>=0) return far;
+    }
+    return take[0];
+  }
+  if (safe.length) return pick(safe);
+  return pick(cheapest(t).moves);
+}
 
 /* ---------- UI / game flow ---------- */
 const svg = document.getElementById('dab-board'), NS = 'http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
-let mask, owner, boxOwner, turn, over, lastEdge, busy;
+let taken, owner, boxOwner, turn, over, lastEdge, busy;
 
-const dotXY = (r,c) => [40+100*c, 40+100*r];
+// Box size on screen, and the board that fits: as many boxes as the page width and the
+// window height allow, up to 12 by 8.
+const cellPx = () => svg.parentElement.clientWidth < 480 ? 54 : 64;
+function fitBoard() {
+  const cell = cellPx(), w = svg.parentElement.clientWidth, h = window.innerHeight - 250;
+  const fit = (px,lo,hi) => Math.max(lo, Math.min(hi, Math.floor((px - 0.6*cell)/cell)));
+  return [fit(h,3,8), fit(w,3,12)];
+}
+function sizeBoard() {
+  svg.setAttribute('viewBox', '0 0 '+(60+100*C)+' '+(60+100*R));
+  svg.style.width = Math.round((60+100*C)*cellPx()/100)+'px';
+}
+
+const dotXY = (r,c) => [30+100*c, 30+100*r];
 function edgeEnds(e) {
-  if (e < 6) { const r=Math.floor(e/2), c=e%2; return [dotXY(r,c), dotXY(r,c+1)]; }
-  const k=e-6, r=Math.floor(k/3), c=k%3; return [dotXY(r,c), dotXY(r+1,c)];
+  if (e < HN) { const r=Math.floor(e/C), c=e%C; return [dotXY(r,c), dotXY(r,c+1)]; }
+  const k=e-HN, r=Math.floor(k/(C+1)), c=k%(C+1); return [dotXY(r,c), dotXY(r+1,c)];
 }
 function mk(tag, attrs) { const el=document.createElementNS(NS,tag); for (const k in attrs) el.setAttribute(k,attrs[k]); return el; }
 
 // Pencil look: a wobble filter with paper grain, hatched boxes, and each line drawn twice.
 const DEFS = '<defs>' +
-  '<filter id="dab-pencil" x="-10%" y="-10%" width="120%" height="120%">' +
+  '<filter id="dab-pencil" x="-5%" y="-5%" width="110%" height="110%">' +
     '<feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="warp"/>' +
-    '<feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" result="wobbly"/>' +
-    '<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="7" result="grain"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="warp" scale="4" xChannelSelector="R" yChannelSelector="G" result="wobbly"/>' +
+    '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="7" result="grain"/>' +
     '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.4 0 0 0 1.35" result="grainAlpha"/>' +
     '<feComposite in="wobbly" in2="grainAlpha" operator="in"/>' +
   '</filter>' +
-  '<pattern id="dab-hatch-you" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dab-you)" stroke-width="1.7"/></pattern>' +
-  '<pattern id="dab-hatch-cpu" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dab-cpu)" stroke-width="1.7"/></pattern>' +
+  '<pattern id="dab-hatch-you" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="11" style="stroke:var(--dab-you)" stroke-width="2.6"/></pattern>' +
+  '<pattern id="dab-hatch-cpu" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="11" style="stroke:var(--dab-cpu)" stroke-width="2.6"/></pattern>' +
   '</defs>';
 
 // A slightly bent stroke. The bend is fixed per edge so lines don't jump between renders.
@@ -162,54 +189,55 @@ function sketch(seed, x1, y1, x2, y2) {
   return 'M'+(x1+j*3)+' '+(y1-j*2)+' Q'+cx+' '+cy+' '+(x2-j*2)+' '+(y2+j*3);
 }
 
+const score = who => boxOwner.filter(b => b===who).length;
 function render() {
   svg.innerHTML = DEFS;
   const ink = mk('g', {filter:'url(#dab-pencil)'});
   svg.append(ink);
-  BOX_MASKS.forEach((_,i) => {
-    const r=Math.floor(i/2), c=i%2, [x,y]=dotXY(r,c);
-    if (boxOwner[i]) {
-      ink.append(mk('rect',{x:x+10,y:y+10,width:80,height:80,fill:'url(#dab-hatch-'+boxOwner[i]+')',class:'box'}));
-      const t=mk('text',{x:x+50,y:y+48,class:'lbl '+boxOwner[i]}); t.textContent = boxOwner[i]==='you' ? initial() : 'a'; ink.append(t);
-    }
+  boxOwner.forEach((who,i) => {
+    if (!who) return;
+    const [x,y] = dotXY(Math.floor(i/C), i%C);
+    ink.append(mk('rect',{x:x+10,y:y+10,width:80,height:80,fill:'url(#dab-hatch-'+who+')',class:'box'}));
+    const t=mk('text',{x:x+50,y:y+48,class:'lbl '+who}); t.textContent = who==='you' ? initial() : 'a'; ink.append(t);
   });
-  for (let e=0;e<12;e++) {
-    const [[x1,y1],[x2,y2]] = edgeEnds(e), taken = mask>>e & 1;
-    const l = mk('path',{d:sketch(e+1,x1,y1,x2,y2),class:'edge '+(taken?owner[e]:'free')+(e===lastEdge?' last':'')});
+  for (let e=0;e<E;e++) {
+    const [[x1,y1],[x2,y2]] = edgeEnds(e);
+    const l = mk('path',{d:sketch(e+1,x1,y1,x2,y2),class:'edge '+(taken[e]?owner[e]:'free')+(e===lastEdge?' last':'')});
     ink.append(l);
-    if (taken) {
-      ink.append(mk('path',{d:sketch(e+1.37,x1+1,y1+1,x2+1,y2+1),class:'edge2 '+owner[e]}));
+    if (taken[e]) {
+      ink.append(mk('path',{d:sketch(e+1.37,x1+1.5,y1+1.5,x2+1.5,y2+1.5),class:'edge2 '+owner[e]}));
     } else {
-      // wider invisible hit area for fingers
-      const hit = mk('line',{x1,y1,x2,y2,stroke:'transparent','stroke-width':30,style:'cursor:pointer'});
+      // wider invisible hit area for fingers, kept clear of the dots so neighbours don't overlap
+      const dx=Math.sign(x2-x1)*16, dy=Math.sign(y2-y1)*16;
+      const hit = mk('line',{x1:x1+dx,y1:y1+dy,x2:x2-dx,y2:y2-dy,stroke:'transparent','stroke-width':46,class:'hit',style:'cursor:pointer'});
       hit.addEventListener('click', () => humanMove(e));
       hit.addEventListener('pointerenter', () => l.classList.add('hover'));
       hit.addEventListener('pointerleave', () => l.classList.remove('hover'));
       svg.append(hit);
     }
   }
-  for (let r=0;r<3;r++) for (let c=0;c<3;c++) { const [x,y]=dotXY(r,c); ink.append(mk('circle',{cx:x+(r-c)*0.6,cy:y+(c-r)*0.5,r:5.5,class:'dot'})); }
-  $('dab-sy').textContent = boxOwner.filter(b=>b==='you').length;
-  $('dab-sc').textContent = boxOwner.filter(b=>b==='cpu').length;
+  for (let r=0;r<=R;r++) for (let c=0;c<=C;c++) { const [x,y]=dotXY(r,c); ink.append(mk('circle',{cx:x+((r-c)%3)*0.6,cy:y+((c-r)%3)*0.5,r:8,class:'dot'})); }
+  $('dab-sy').textContent = score('you');
+  $('dab-sc').textContent = score('cpu');
 }
 
 function play(e, who) {            // returns number of boxes closed
-  const g = closed(mask,e);
-  mask |= 1<<e; owner[e] = who; lastEdge = e;
-  if (g) BOX_MASKS.forEach((bm,i) => { if (!boxOwner[i] && (mask&bm)===bm) boxOwner[i]=who; });
+  const g = closes(taken,e);
+  taken[e] = 1; owner[e] = who; lastEdge = e;
+  if (g) boxesOf[e].forEach(b => { if (!boxOwner[b] && sidesDrawn(taken,b)===4) boxOwner[b]=who; });
   return g;
 }
 
 function finishIfOver() {
-  if (mask !== FULL) return false;
+  if (taken.includes(0)) return false;
   over = true;
-  const y=boxOwner.filter(b=>b==='you').length, c=4-y;
-  $('dab-status').textContent = y>c ? 'You win! 🎉' : y<c ? 'ānand wins.' : "It's a draw (2–2).";
+  const y=score('you'), c=score('cpu');
+  $('dab-status').textContent = y>c ? 'You win, '+y+'–'+c+'! 🎉' : y<c ? 'ānand wins, '+c+'–'+y+'.' : "It's a draw ("+y+'–'+c+').';
   return true;
 }
 
 function humanMove(e) {
-  if (over || busy || turn!=='you' || (mask>>e & 1)) return;
+  if (over || busy || turn!=='you' || taken[e]) return;
   const g = play(e,'you'); render();
   if (finishIfOver()) { saveGame(); return; }
   if (g) { $('dab-status').textContent = 'Box! Go again.'; saveGame(); return; }
@@ -219,35 +247,44 @@ function humanMove(e) {
 function cpuTurn() {
   busy = true; $('dab-status').textContent = 'ānand is thinking…';
   const step = () => {
-    const e = $('dab-level').value==='hard' ? hardMove(mask) : easyMove(mask);
+    const e = $('dab-level').value==='hard' ? hardMove(taken) : easyMove(taken);
     const g = play(e,'cpu'); render();
     if (finishIfOver()) { busy=false; saveGame(); return; }
-    if (g) { saveGame(); setTimeout(step, 550); return; }      // closed a box -> moves again
+    if (g) { saveGame(); setTimeout(step, 350); return; }      // closed a box -> moves again
     turn='you'; busy=false; saveGame(); $('dab-status').textContent = 'Your turn.';
   };
   setTimeout(step, 400);
 }
 
 function newGame() {
-  mask=0; owner=Array(12).fill(null); boxOwner=Array(4).fill(null);
+  setup(...fitBoard()); sizeBoard();
+  taken=Array(E).fill(0); owner=Array(E).fill(null); boxOwner=Array(R*C).fill(null);
   turn='you'; over=false; busy=false; lastEdge=-1;
   $('dab-status').textContent='Your turn. Click a gap between two dots.'; render(); saveGame();
 }
 
 /* ---------- the game in progress, kept in this browser ---------- */
-const GAME_KEY = 'and-log-dab-game';
+const GAME_KEY = 'and-log-dab-game-2';
 function saveGame() {
-  try { localStorage.setItem(GAME_KEY, JSON.stringify({ mask, owner, boxOwner, turn, over, lastEdge, level: $('dab-level').value })); } catch (err) {}
+  try { localStorage.setItem(GAME_KEY, JSON.stringify({ R, C, taken, owner, boxOwner, turn, over, lastEdge, level: $('dab-level').value })); } catch (err) {}
 }
 function loadGame() {
   try {
     const g = JSON.parse(localStorage.getItem(GAME_KEY));
-    if (g && Number.isInteger(g.mask) && Array.isArray(g.owner) && g.owner.length === 12 && Array.isArray(g.boxOwner) && g.boxOwner.length === 4) return g;
+    if (!g || !Number.isInteger(g.R) || !Number.isInteger(g.C) || g.R<1 || g.R>8 || g.C<1 || g.C>12) return null;
+    const edges = (g.R+1)*g.C + g.R*(g.C+1);
+    if (Array.isArray(g.taken) && g.taken.length === edges && Array.isArray(g.owner) && g.owner.length === edges && Array.isArray(g.boxOwner) && g.boxOwner.length === g.R*g.C) return g;
   } catch (err) {}
   return null;
 }
 $('dab-level').addEventListener('change', saveGame);
 $('dab-reset').addEventListener('click', newGame);
+// A window of another size: a board nobody has played on yet is drawn again to fit it.
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (!taken.includes(1)) newGame(); else sizeBoard(); }, 200);
+});
 
 /* ---------- player name, kept in this browser ---------- */
 const NAME_KEY = 'and-log-dab-name', nameInput = $('dab-name');
@@ -261,7 +298,8 @@ nameInput.addEventListener('input', () => {
 });
 const saved = loadGame();
 if (saved) {
-  ({ mask, owner, boxOwner, turn, over, lastEdge } = saved);
+  setup(saved.R, saved.C); sizeBoard();
+  ({ taken, owner, boxOwner, turn, over, lastEdge } = saved);
   busy = false;
   if (saved.level) $('dab-level').value = saved.level;
   render();
