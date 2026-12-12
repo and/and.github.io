@@ -50,6 +50,9 @@ Take turns joining two dots. Close a box to win it and go again. I'm blue. The b
     .dab-score b { font-size:1.5em; font-weight:700; }
     .dab-you { color:var(--dab-you); } .dab-cpu { color:var(--dab-cpu); }
     .dab-status { min-height:1.2em; margin-bottom:4px; font-size:.9em; font-weight:700; }
+    /* the result: larger, with room around it, in the winner's colour */
+    .dab-status.done { margin:10px 0 14px; font-size:1.7em; line-height:1.1; }
+    .dab-status.won { color:var(--dab-you); } .dab-status.lost { color:var(--dab-cpu); }
     .dab svg { max-width:100%; height:auto; touch-action:manipulation; overflow:visible; }
     .dab .edge, .dab .edge2 { fill:none; stroke-linecap:round; }
     .dab .edge.free { stroke:var(--dab-soft); stroke-width:3.4; stroke-dasharray:1 12; }
@@ -234,6 +237,7 @@ function finishIfOver() {
   over = true;
   const y=score('you'), c=score('cpu');
   $('dab-status').textContent = y>c ? 'You win, '+y+'–'+c+'! 🎉' : y<c ? 'ānand wins, '+c+'–'+y+'.' : "It's a draw ("+y+'–'+c+').';
+  $('dab-status').className = 'dab-status done' + (y>c ? ' won' : y<c ? ' lost' : '');
   return true;
 }
 
@@ -260,7 +264,7 @@ function cpuTurn() {
 function newGame() {
   setup(...fitBoard()); sizeBoard();
   taken=Array(E).fill(0); owner=Array(E).fill(null); boxOwner=Array(R*C).fill(null);
-  turn='you'; over=false; busy=false; lastEdge=-1;
+  turn='you'; over=false; busy=false; lastEdge=-1; $('dab-status').className='dab-status';
   $('dab-status').textContent='Your turn. Click a gap between two dots.'; render(); saveGame();
 }
 
