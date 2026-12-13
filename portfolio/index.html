@@ -4,172 +4,371 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
 <title>Anand Hrushikesh: project map</title>
 <meta name="description" content="Things Anand Hrushikesh has built, placed where you would meet them in everyday life, from inside your head to out in the world.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+:root{color-scheme:light dark;--ground:#FAFAF7;--ink:#141414;--body:#333333;--muted:#4A4A4A;--card:#FFFFFF;--rule:#767676;--ondeep:#FFFFFF;--edge:1px}
+[data-area="head"]{--tint:#EFEAFB;--deep:#5138A5}
+[data-area="body"]{--tint:#FCE8EC;--deep:#921F3C}
+[data-area="desk"]{--tint:#E6F0FB;--deep:#194E8B}
+[data-area="home"]{--tint:#FBF0DC;--deep:#6E4700}
+[data-area="people"]{--tint:#DFF4F0;--deep:#0B574F}
+[data-area="road"]{--tint:#E9EDF2;--deep:#3C4E64}
+[data-area="world"]{--tint:#E6F4E1;--deep:#26591A}
+@media (prefers-color-scheme:dark){
+:root{--ground:#121212;--ink:#F4F4F2;--body:#DADADA;--muted:#C2C2C2;--card:#1B1B1B;--rule:#8C8C8C;--ondeep:#121212}
+[data-area="head"]{--tint:#221C3D;--deep:#CBBEFF}
+[data-area="body"]{--tint:#3A1A24;--deep:#FFB8C8}
+[data-area="desk"]{--tint:#152A45;--deep:#AFD2FF}
+[data-area="home"]{--tint:#33270E;--deep:#F3CF83}
+[data-area="people"]{--tint:#10302C;--deep:#9ADFD3}
+[data-area="road"]{--tint:#232B36;--deep:#C3CEDD}
+[data-area="world"]{--tint:#1A2F16;--deep:#B4E0A6}
+}
+@media (prefers-contrast:more){
+:root{--ground:#FFFFFF;--ink:#000000;--body:#000000;--muted:#000000;--card:#FFFFFF;--rule:#000000;--edge:2px}
+[data-area]{--tint:#FFFFFF;--deep:#000000}
+}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){
+:root{--ground:#000000;--ink:#FFFFFF;--body:#FFFFFF;--muted:#FFFFFF;--card:#000000;--rule:#FFFFFF;--ondeep:#000000}
+[data-area]{--tint:#000000;--deep:#FFFFFF}
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-section{scroll-margin-top:16px}
-body{margin:0}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1rem;line-height:1.5}
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
-a{color:#141414}a:hover{color:#4A4A4A}
-a:focus-visible{outline:3px solid #141414;outline-offset:3px;border-radius:4px}
+h1,h2,h3,.who{font-family:"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:600}
+a{color:var(--ink);text-underline-offset:0.15em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-9999px}
-.skip:focus{left:16px;top:16px;background:#141414;color:#FFFFFF;padding:12px 16px;border-radius:8px;z-index:10}
+.skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--ground);padding:0.75rem 1rem;border-radius:8px;z-index:10}
+.page{max-width:70rem;margin:0 auto;padding:0 6% 5rem;display:flex;flex-direction:column;gap:1.5rem}
+header{display:flex;flex-direction:column;gap:1.5rem;padding:1.25rem 0 2.5rem}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem 1.5rem;padding-bottom:1.5rem}
+.who{font-size:1.25rem}
+.what{font-size:0.9375rem;color:var(--muted)}
+h1{font-size:clamp(2.25rem,5.5vw,4.5rem);line-height:1.04;letter-spacing:-0.02em;max-width:61rem;overflow-wrap:break-word}
+.lede{font-size:1.25rem;color:var(--muted);max-width:45rem}
+nav{display:flex;flex-direction:column;gap:0.75rem;margin-top:1rem;scroll-margin-top:1rem}
+.scale{display:flex;align-items:center;gap:1rem;font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.scale .rule{flex-grow:1;height:1px;background:var(--rule)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.5rem,100%),1fr));gap:0.75rem}
+.tiles li{display:flex;min-width:0}
+.tiles a{flex-grow:1;min-width:0;min-height:6.5rem;background:var(--tint);color:var(--deep);border:var(--edge) solid var(--deep);border-radius:16px;padding:0.875rem;display:flex;flex-direction:column;justify-content:space-between;gap:0.75rem;text-decoration:none;font-size:0.9375rem;font-weight:600;line-height:1.25}
+.tiles a:hover{text-decoration:underline;text-decoration-thickness:2px}
+main{display:flex;flex-direction:column;gap:1.5rem}
+section{background:var(--tint);border:var(--edge) solid transparent;border-radius:24px;padding:clamp(1.25rem,3vw,2.25rem);display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;scroll-margin-top:1rem}
+@media (prefers-contrast:more){section{border-color:var(--deep)}}
+.intro{flex:1 1 13.75rem;max-width:17.5rem;min-width:0;display:flex;flex-direction:column;gap:0.625rem}
+.badge{width:4rem;height:4rem;border-radius:50%;background:var(--deep);color:var(--ondeep);display:flex;align-items:center;justify-content:center}
+.step{font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--deep)}
+h2{font-size:2rem;line-height:1.1;color:var(--deep);overflow-wrap:break-word}
+.desc{color:var(--body)}
+.count{font-size:0.875rem;font-weight:600;color:var(--deep)}
+.up{font-size:0.875rem;margin-top:0.25rem}
+.up a{display:inline-block;padding:0.75rem 0;color:var(--deep)}
+.cards{flex:999 1 30rem;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(13rem,100%),1fr));gap:0.875rem;align-content:start}
+.card{position:relative;min-width:0;background:var(--card);border:var(--edge) solid var(--deep);border-radius:14px;padding:1.125rem;display:flex;flex-direction:column;gap:0.625rem}
+.card:has(a:hover){box-shadow:0 0 0 2px var(--deep)}
+.card:has(a:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.card:has(a:focus-visible) a{outline:none}
+h3{font-size:1.3125rem;line-height:1.2;color:var(--ink);overflow-wrap:break-word}
+.line{font-size:0.9375rem;color:var(--body);flex-grow:1}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem}
+.name{font-size:0.9375rem;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+a.name::before{content:"";position:absolute;inset:0;border-radius:14px}
+.kind{font-size:0.8125rem;font-weight:600;padding:0.1875rem 0.5625rem;border-radius:999px;background:var(--tint);color:var(--deep);border:var(--edge) solid transparent}
+@media (prefers-contrast:more){.kind{border-color:var(--deep)}}
+footer{padding-top:2rem}
+footer ul{display:flex;flex-wrap:wrap;gap:0.25rem 2rem}
+footer a{display:inline-block;padding:0.8125rem 0;overflow-wrap:anywhere}
+@media (forced-colors:active){
+.badge{border:1px solid CanvasText;forced-color-adjust:none;background:Canvas;color:CanvasText}
+section,.card,.tiles a,.kind{border:1px solid CanvasText}
+}
+@media print{
+:root{--ground:#FFFFFF;--ink:#000000;--body:#000000;--muted:#000000;--card:#FFFFFF;--rule:#000000;--ondeep:#FFFFFF}
+[data-area]{--tint:#FFFFFF;--deep:#000000}
+@page{margin:15mm}
+body{font-size:11pt}
+.page{max-width:none;padding:0;gap:6mm}
+.skip,nav,.up,.badge{display:none}
+header{padding:0 0 4mm}
+h1{font-size:26pt}
+.lede{font-size:12pt}
+section{display:block;border:0;border-top:1.5pt solid #000;border-radius:0;padding:4mm 0 0;break-inside:avoid}
+.intro{max-width:none;margin-bottom:3mm;gap:1mm}
+h2{font-size:17pt;break-after:avoid}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.card{border:0.75pt solid #000;border-radius:0;padding:3mm;break-inside:avoid;gap:1.5mm}
+h3{font-size:12.5pt}
+.line,.name{font-size:10.5pt}
+.kind{border:0.75pt solid #000;font-size:9pt}
+a.name::before{content:none}
+a[href^="http"]::after{content:" (" attr(href) ")";font-weight:400;font-size:8.5pt;word-break:break-all}
+a[href^="mailto"]{text-decoration:none}
+footer{break-inside:avoid;border-top:1.5pt solid #000;padding-top:3mm}
+footer ul{display:block}
+footer a{padding:1mm 0}
+}
 </style>
 </head>
 <body>
-<div style="background: #FAFAF7; color: #141414; font-family: Inter, system-ui, sans-serif">
 <a class="skip" href="#main">Skip to the projects</a>
-<div style="max-width: 1120px; margin: 0 auto; padding: 0 6% 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div class="page">
 
-<header id="top" style="display: flex; flex-direction: column; gap: 24px; padding: 20px 0 40px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 24px">
-<p style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px">Anand Hrushikesh</p>
-<p style="font-size: 15px; color: #4A4A4A">Project map</p>
+<header id="top">
+<div class="bar">
+<p class="who">Anand Hrushikesh</p>
+<p class="what">Project map</p>
 </div>
-<h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(2.25rem, 5.5vw, 4.5rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 980px">Where my projects show up in everyday life.</h1>
-<p style="font-size: 1.25rem; line-height: 1.5; color: #4A4A4A; max-width: 720px">Things I have built, placed where you would meet them, from inside your head to out in the world.</p>
-<nav aria-label="Seven areas, from closest to you to furthest away" style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
-<div aria-hidden="true" style="display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4A4A"><span>Closest to you</span><span style="flex-grow: 1; height: 1px; background: #767676"></span><span>Furthest away</span></div>
-<ol style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 12px">
-<li style="min-width: 0; display: flex"><a href="#head" style="flex-grow: 1; min-width: 0; box-sizing: border-box; min-height: 104px; background: #EFEAFB; color: #5138A5; border: 1px solid #5138A5; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-decoration: none"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5138A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span style="font-size: 15px; font-weight: 600; line-height: 1.25">In your head</span></a></li>
-<li style="min-width: 0; display: flex"><a href="#body" style="flex-grow: 1; min-width: 0; box-sizing: border-box; min-height: 104px; background: #FCE8EC; color: #921F3C; border: 1px solid #921F3C; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-decoration: none"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#921F3C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span style="font-size: 15px; font-weight: 600; line-height: 1.25">On your body</span></a></li>
-<li style="min-width: 0; display: flex"><a href="#desk" style="flex-grow: 1; min-width: 0; box-sizing: border-box; min-height: 104px; background: #E6F0FB; color: #194E8B; border: 1px solid #194E8B; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-decoration: none"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#194E8B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg><span style="font-size: 15px; font-weight: 600; line-height: 1.25">At your desk</span></a></li>
-<li style="min-width: 0; display: flex"><a href="#home" style="flex-grow: 1; min-width: 0; box-sizing: border-box; min-height: 104px; background: #FBF0DC; color: #6E4700; border: 1px solid #6E4700; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-decoration: none"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6E4700" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span style="font-size: 15px; font-weight: 600; line-height: 1.25">At home</span></a></li>
-<li style="min-width: 0; display: flex"><a href="#people" style="flex-grow: 1; min-width: 0; box-sizing: border-box; min-height: 104px; background: #DFF4F0; color: #0B574F; border: 1px solid #0B574F; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-decoration: none"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B574F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M15 15c3-.4 7 1.2 7 5"/></svg><span style="font-size: 15px; font-weight: 600; line-height: 1.25">With other people</span></a></li>
-<li style="min-width: 0; display: flex"><a href="#road" style="flex-grow: 1; min-width: 0; box-sizing: border-box; min-height: 104px; background: #E9EDF2; color: #3C4E64; border: 1px solid #3C4E64; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-decoration: none"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3C4E64" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg><span style="font-size: 15px; font-weight: 600; line-height: 1.25">On the road</span></a></li>
-<li style="min-width: 0; display: flex"><a href="#world" style="flex-grow: 1; min-width: 0; box-sizing: border-box; min-height: 104px; background: #E6F4E1; color: #26591A; border: 1px solid #26591A; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-decoration: none"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#26591A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span style="font-size: 15px; font-weight: 600; line-height: 1.25">Out in the world</span></a></li>
+<h1>Where my projects show up in everyday life.</h1>
+<p class="lede">Things I have built, placed where you would meet them, from inside your head to out in the world.</p>
+<nav id="areas" aria-label="Seven areas, from closest to you to furthest away">
+<div class="scale" aria-hidden="true"><span>Closest to you</span><span class="rule"></span><span>Furthest away</span></div>
+<ol class="tiles">
+<li data-area="head"><a href="#head"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>In your head</span></a></li>
+<li data-area="body"><a href="#body"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>On your body</span></a></li>
+<li data-area="desk"><a href="#desk"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg><span>At your desk</span></a></li>
+<li data-area="home"><a href="#home"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>At home</span></a></li>
+<li data-area="people"><a href="#people"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M15 15c3-.4 7 1.2 7 5"/></svg><span>With other people</span></a></li>
+<li data-area="road"><a href="#road"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg><span>On the road</span></a></li>
+<li data-area="world"><a href="#world"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Out in the world</span></a></li>
 </ol>
 </nav>
 </header>
 
-<main id="main" style="display: flex; flex-direction: column; gap: 24px">
-<section id="head" aria-labelledby="head-title" style="background: #EFEAFB; border-radius: 24px; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 24px 40px">
-<div style="flex: 1 1 220px; max-width: 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #5138A5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5138A5">Area 1 of 7</p>
-<h2 id="head-title" style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #5138A5">In your head</h2>
-<p style="font-size: 16px; line-height: 1.5; color: #333333">Staying focused, remembering, keeping track of thoughts.</p>
-<p style="font-size: 14px; font-weight: 600; color: #5138A5">4 projects</p>
+<main id="main">
+<section id="head" data-area="head" aria-labelledby="head-title">
+<div class="intro">
+<div class="badge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
+<p class="step">Area 1 of 7</p>
+<h2 id="head-title">In your head</h2>
+<p class="desc">Staying focused, remembering, keeping track of thoughts.</p>
+<p class="count">4 projects</p>
+<p class="up"><a href="#areas">Back to all areas</a></p>
 </div>
-<ul style="flex: 999 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; align-content: start">
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #5138A5; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Staying on task</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Notices when I wander off my plan for the day and nudges me back.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/utilities/anchor/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Anchor</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #EFEAFB; color: #5138A5">App</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #5138A5; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Focus time</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">An hourglass on the Mac screen for 25 minutes of focused work.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/utilities/sand-timer/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Sand Timer</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #EFEAFB; color: #5138A5">App</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #5138A5; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Your memory</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">A short game that measures how many things you can hold in your head.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/games/memory-span/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">memory.span</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #EFEAFB; color: #5138A5">Game</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #5138A5; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Loose thoughts</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Jot a note quickly; a dashboard gathers the to-dos for you.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/utilities/scattered-notes/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Scattered Notes</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #EFEAFB; color: #5138A5">App</span></p></li>
+<ul class="cards">
+<li class="card">
+<h3>Staying on task</h3>
+<p class="line">Notices when I wander off my plan for the day and nudges me back.</p>
+<p class="meta"><a class="name" href="https://and.github.io/utilities/anchor/">Anchor</a><span class="kind">App</span></p>
+</li>
+<li class="card">
+<h3>Focus time</h3>
+<p class="line">An hourglass on the Mac screen for 25 minutes of focused work.</p>
+<p class="meta"><a class="name" href="https://and.github.io/utilities/sand-timer/">Sand Timer</a><span class="kind">App</span></p>
+</li>
+<li class="card">
+<h3>Your memory</h3>
+<p class="line">A short game that measures how many things you can hold in your head.</p>
+<p class="meta"><a class="name" href="https://and.github.io/games/memory-span/">memory.span</a><span class="kind">Game</span></p>
+</li>
+<li class="card">
+<h3>Loose thoughts</h3>
+<p class="line">Jot a note quickly; a dashboard gathers the to-dos for you.</p>
+<p class="meta"><a class="name" href="https://and.github.io/utilities/scattered-notes/">Scattered Notes</a><span class="kind">App</span></p>
+</li>
 </ul>
 </section>
 
-<section id="body" aria-labelledby="body-title" style="background: #FCE8EC; border-radius: 24px; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 24px 40px">
-<div style="flex: 1 1 220px; max-width: 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #921F3C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div>
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #921F3C">Area 2 of 7</p>
-<h2 id="body-title" style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #921F3C">On your body</h2>
-<p style="font-size: 16px; line-height: 1.5; color: #333333">Moving more and watching how the body responds.</p>
-<p style="font-size: 14px; font-weight: 600; color: #921F3C">3 projects</p>
+<section id="body" data-area="body" aria-labelledby="body-title">
+<div class="intro">
+<div class="badge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div>
+<p class="step">Area 2 of 7</p>
+<h2 id="body-title">On your body</h2>
+<p class="desc">Moving more and watching how the body responds.</p>
+<p class="count">3 projects</p>
+<p class="up"><a href="#areas">Back to all areas</a></p>
 </div>
-<ul style="flex: 999 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; align-content: start">
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #921F3C; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Daily steps</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Keeps ringing during your walk hours until you actually walk.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://walkabi.com/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Walkabi</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #FCE8EC; color: #921F3C">App</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #921F3C; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Your heartbeat</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Shows how my heart rate changes through the day.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/utilities/trace/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Heart-rate trace</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #FCE8EC; color: #921F3C">Tool</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #921F3C; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Stronger legs</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Keeps track of a 28-day leg strength programme.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/utilities/exercise-tracker/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Leg strength tracker</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #FCE8EC; color: #921F3C">Tool</span></p></li>
+<ul class="cards">
+<li class="card">
+<h3>Daily steps</h3>
+<p class="line">Keeps ringing during your walk hours until you actually walk.</p>
+<p class="meta"><a class="name" href="https://walkabi.com/">Walkabi</a><span class="kind">App</span></p>
+</li>
+<li class="card">
+<h3>Your heartbeat</h3>
+<p class="line">Shows how my heart rate changes through the day.</p>
+<p class="meta"><a class="name" href="https://and.github.io/utilities/trace/">Heart-rate trace</a><span class="kind">Tool</span></p>
+</li>
+<li class="card">
+<h3>Stronger legs</h3>
+<p class="line">Keeps track of a 28-day leg strength programme.</p>
+<p class="meta"><a class="name" href="https://and.github.io/utilities/exercise-tracker/">Leg strength tracker</a><span class="kind">Tool</span></p>
+</li>
 </ul>
 </section>
 
-<section id="desk" aria-labelledby="desk-title" style="background: #E6F0FB; border-radius: 24px; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 24px 40px">
-<div style="flex: 1 1 220px; max-width: 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #194E8B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg></div>
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #194E8B">Area 3 of 7</p>
-<h2 id="desk-title" style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #194E8B">At your desk</h2>
-<p style="font-size: 16px; line-height: 1.5; color: #333333">Work, meetings, websites and learning.</p>
-<p style="font-size: 14px; font-weight: 600; color: #194E8B">5 projects</p>
+<section id="desk" data-area="desk" aria-labelledby="desk-title">
+<div class="intro">
+<div class="badge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg></div>
+<p class="step">Area 3 of 7</p>
+<h2 id="desk-title">At your desk</h2>
+<p class="desc">Work, meetings, websites and learning.</p>
+<p class="count">5 projects</p>
+<p class="up"><a href="#areas">Back to all areas</a></p>
 </div>
-<ul style="flex: 999 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; align-content: start">
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #194E8B; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Meetings</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Alerts on the Mac so a meeting does not slip past.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/utilities/meeting-alerts/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Meeting Alerts</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E6F0FB; color: #194E8B">App</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #194E8B; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Do not disturb</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">A light on the laptop that tells colleagues whether I am free or busy.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/making/pomodoro-availability-light/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Busy light</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E6F0FB; color: #194E8B">Gadget</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #194E8B; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Confusing websites</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Small fixes for the annoying parts of websites, made with a community.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/utilities/sandpaper/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Sandpaper</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E6F0FB; color: #194E8B">Browser add-on</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #194E8B; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Learning to code</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Runs code one line at a time and draws what is happening.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/dsa/dsaviz/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Python visualiser</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E6F0FB; color: #194E8B">Website</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #194E8B; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Adverts that follow the rules</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Checks whether an advert follows the brand&#x27;s guidelines.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://rocketium.ai/academy/all/how-rocketium-achieves-90-brand-compliance-accuracy" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Brand Compliance AI</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E6F0FB; color: #194E8B">Built at work</span></p></li>
+<ul class="cards">
+<li class="card">
+<h3>Meetings</h3>
+<p class="line">Alerts on the Mac so a meeting does not slip past.</p>
+<p class="meta"><a class="name" href="https://and.github.io/utilities/meeting-alerts/">Meeting Alerts</a><span class="kind">App</span></p>
+</li>
+<li class="card">
+<h3>Do not disturb</h3>
+<p class="line">A light on the laptop that tells colleagues whether I am free or busy.</p>
+<p class="meta"><a class="name" href="https://and.github.io/making/pomodoro-availability-light/">Busy light</a><span class="kind">Gadget</span></p>
+</li>
+<li class="card">
+<h3>Confusing websites</h3>
+<p class="line">Small fixes for the annoying parts of websites, made with a community.</p>
+<p class="meta"><a class="name" href="https://and.github.io/utilities/sandpaper/">Sandpaper</a><span class="kind">Browser add-on</span></p>
+</li>
+<li class="card">
+<h3>Learning to code</h3>
+<p class="line">Runs code one line at a time and draws what is happening.</p>
+<p class="meta"><a class="name" href="https://and.github.io/dsa/dsaviz/">Python visualiser</a><span class="kind">Website</span></p>
+</li>
+<li class="card">
+<h3>Adverts that follow the rules</h3>
+<p class="line">Checks whether an advert follows the brand&#x27;s guidelines.</p>
+<p class="meta"><a class="name" href="https://rocketium.ai/academy/all/how-rocketium-achieves-90-brand-compliance-accuracy">Brand Compliance AI</a><span class="kind">Built at work</span></p>
+</li>
 </ul>
 </section>
 
-<section id="home" aria-labelledby="home-title" style="background: #FBF0DC; border-radius: 24px; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 24px 40px">
-<div style="flex: 1 1 220px; max-width: 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #6E4700; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></div>
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6E4700">Area 4 of 7</p>
-<h2 id="home-title" style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #6E4700">At home</h2>
-<p style="font-size: 16px; line-height: 1.5; color: #333333">Small things around the house.</p>
-<p style="font-size: 14px; font-weight: 600; color: #6E4700">3 projects</p>
+<section id="home" data-area="home" aria-labelledby="home-title">
+<div class="intro">
+<div class="badge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></div>
+<p class="step">Area 4 of 7</p>
+<h2 id="home-title">At home</h2>
+<p class="desc">Small things around the house.</p>
+<p class="count">3 projects</p>
+<p class="up"><a href="#areas">Back to all areas</a></p>
 </div>
-<ul style="flex: 999 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; align-content: start">
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #6E4700; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Feeding the cats</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">A ceramic bowl with a water moat that keeps ants out.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/making/ant-proof-pet-bowl/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Ant-proof pet bowl</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #FBF0DC; color: #6E4700">Made by hand</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #6E4700; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Toothbrush heads</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">A shared fitting so brush heads and handles from different makers fit each other.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/making/open-toothbrush-connector-standard/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Open toothbrush connector</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #FBF0DC; color: #6E4700">Proposal</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #6E4700; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Phone battery</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">An alarm when the phone battery is low, or full while charging.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/utilities/battery-alert/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Battery Alert</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #FBF0DC; color: #6E4700">App</span></p></li>
+<ul class="cards">
+<li class="card">
+<h3>Feeding the cats</h3>
+<p class="line">A ceramic bowl with a water moat that keeps ants out.</p>
+<p class="meta"><a class="name" href="https://and.github.io/making/ant-proof-pet-bowl/">Ant-proof pet bowl</a><span class="kind">Made by hand</span></p>
+</li>
+<li class="card">
+<h3>Toothbrush heads</h3>
+<p class="line">A shared fitting so brush heads and handles from different makers fit each other.</p>
+<p class="meta"><a class="name" href="https://and.github.io/making/open-toothbrush-connector-standard/">Open toothbrush connector</a><span class="kind">Proposal</span></p>
+</li>
+<li class="card">
+<h3>Phone battery</h3>
+<p class="line">An alarm when the phone battery is low, or full while charging.</p>
+<p class="meta"><a class="name" href="https://and.github.io/utilities/battery-alert/">Battery Alert</a><span class="kind">App</span></p>
+</li>
 </ul>
 </section>
 
-<section id="people" aria-labelledby="people-title" style="background: #DFF4F0; border-radius: 24px; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 24px 40px">
-<div style="flex: 1 1 220px; max-width: 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #0B574F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M15 15c3-.4 7 1.2 7 5"/></svg></div>
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0B574F">Area 5 of 7</p>
-<h2 id="people-title" style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #0B574F">With other people</h2>
-<p style="font-size: 16px; line-height: 1.5; color: #333333">Feedback, phone calls and games with friends.</p>
-<p style="font-size: 14px; font-weight: 600; color: #0B574F">3 projects</p>
+<section id="people" data-area="people" aria-labelledby="people-title">
+<div class="intro">
+<div class="badge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M15 15c3-.4 7 1.2 7 5"/></svg></div>
+<p class="step">Area 5 of 7</p>
+<h2 id="people-title">With other people</h2>
+<p class="desc">Feedback, phone calls and games with friends.</p>
+<p class="count">3 projects</p>
+<p class="up"><a href="#areas">Back to all areas</a></p>
 </div>
-<ul style="flex: 999 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; align-content: start">
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #0B574F; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Honest feedback</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Friends tell you, anonymously, what they really think. 13,000+ people used it.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: #141414">WhatIsWrongWith.me</span><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #DFF4F0; color: #0B574F">Website</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #0B574F; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">When to call</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Shows your contacts that you are busy or driving before they ring.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/halo/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Halo</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #DFF4F0; color: #0B574F">App</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #0B574F; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">A classroom game</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">The school pen-flicking game, playable online with friends.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://penfightclub.com/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Pen Fight Club</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #DFF4F0; color: #0B574F">Game</span></p></li>
+<ul class="cards">
+<li class="card">
+<h3>Honest feedback</h3>
+<p class="line">Friends tell you, anonymously, what they really think. 13,000+ people used it.</p>
+<p class="meta"><span class="name">WhatIsWrongWith.me</span><span class="kind">Website</span></p>
+</li>
+<li class="card">
+<h3>When to call</h3>
+<p class="line">Shows your contacts that you are busy or driving before they ring.</p>
+<p class="meta"><a class="name" href="https://and.github.io/halo/">Halo</a><span class="kind">App</span></p>
+</li>
+<li class="card">
+<h3>A classroom game</h3>
+<p class="line">The school pen-flicking game, playable online with friends.</p>
+<p class="meta"><a class="name" href="https://penfightclub.com/">Pen Fight Club</a><span class="kind">Game</span></p>
+</li>
 </ul>
 </section>
 
-<section id="road" aria-labelledby="road-title" style="background: #E9EDF2; border-radius: 24px; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 24px 40px">
-<div style="flex: 1 1 220px; max-width: 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #3C4E64; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg></div>
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #3C4E64">Area 6 of 7</p>
-<h2 id="road-title" style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #3C4E64">On the road</h2>
-<p style="font-size: 16px; line-height: 1.5; color: #333333">Driving, and the state of the roads.</p>
-<p style="font-size: 14px; font-weight: 600; color: #3C4E64">4 projects</p>
+<section id="road" data-area="road" aria-labelledby="road-title">
+<div class="intro">
+<div class="badge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg></div>
+<p class="step">Area 6 of 7</p>
+<h2 id="road-title">On the road</h2>
+<p class="desc">Driving, and the state of the roads.</p>
+<p class="count">4 projects</p>
+<p class="up"><a href="#areas">Back to all areas</a></p>
 </div>
-<ul style="flex: 999 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; align-content: start">
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #3C4E64; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Staying alert at the wheel</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">A phone dashcam that warns about collisions, lane drift and drowsiness.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/dashcam/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Driver Safety AI</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E9EDF2; color: #3C4E64">App</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #3C4E64; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Potholes</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">A phone in the car records every jolt and where it happened.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/utilities/pothole-map/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Pothole Map</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E9EDF2; color: #3C4E64">App</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #3C4E64; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Driving a manual car</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">A driving game about changing gear at the right time.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/cars/clutch-run/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Clutch Run</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E9EDF2; color: #3C4E64">Game</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #3C4E64; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">The rev counter</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">An interactive note on what the dial is telling you.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/cars/rev-counter/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Reading the rev counter</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E9EDF2; color: #3C4E64">Explainer</span></p></li>
+<ul class="cards">
+<li class="card">
+<h3>Staying alert at the wheel</h3>
+<p class="line">A phone dashcam that warns about collisions, lane drift and drowsiness.</p>
+<p class="meta"><a class="name" href="https://and.github.io/dashcam/">Driver Safety AI</a><span class="kind">App</span></p>
+</li>
+<li class="card">
+<h3>Potholes</h3>
+<p class="line">A phone in the car records every jolt and where it happened.</p>
+<p class="meta"><a class="name" href="https://and.github.io/utilities/pothole-map/">Pothole Map</a><span class="kind">App</span></p>
+</li>
+<li class="card">
+<h3>Driving a manual car</h3>
+<p class="line">A driving game about changing gear at the right time.</p>
+<p class="meta"><a class="name" href="https://and.github.io/cars/clutch-run/">Clutch Run</a><span class="kind">Game</span></p>
+</li>
+<li class="card">
+<h3>The rev counter</h3>
+<p class="line">An interactive note on what the dial is telling you.</p>
+<p class="meta"><a class="name" href="https://and.github.io/cars/rev-counter/">Reading the rev counter</a><span class="kind">Explainer</span></p>
+</li>
 </ul>
 </section>
 
-<section id="world" aria-labelledby="world-title" style="background: #E6F4E1; border-radius: 24px; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 24px 40px">
-<div style="flex: 1 1 220px; max-width: 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #26591A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
-<p style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #26591A">Area 7 of 7</p>
-<h2 id="world-title" style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #26591A">Out in the world</h2>
-<p style="font-size: 16px; line-height: 1.5; color: #333333">Stadiums and festivals.</p>
-<p style="font-size: 14px; font-weight: 600; color: #26591A">2 projects</p>
+<section id="world" data-area="world" aria-labelledby="world-title">
+<div class="intro">
+<div class="badge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+<p class="step">Area 7 of 7</p>
+<h2 id="world-title">Out in the world</h2>
+<p class="desc">Stadiums and festivals.</p>
+<p class="count">2 projects</p>
+<p class="up"><a href="#areas">Back to all areas</a></p>
 </div>
-<ul style="flex: 999 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; align-content: start">
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #26591A; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">Cricket on TV</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">A sensor on the bat sends each shot&#x27;s numbers to the live broadcast.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://spektacom.com/product" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Bat sensor at Spektacom</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E6F4E1; color: #26591A">Built at work</span></p></li>
-<li style="min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #26591A; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600; line-height: 1.2; color: #141414">A festival day</h3><p style="font-size: 15px; line-height: 1.5; color: #333333; flex-grow: 1">Helps you choose which talks to see at a two-day festival.</p><p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="https://and.github.io/lefe26/v3/" style="font-size: 15px; font-weight: 600; color: #141414; padding: 12px 0; margin: -12px 0">Lecture Festival picker</a><span style="font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #E6F4E1; color: #26591A">Website</span></p></li>
+<ul class="cards">
+<li class="card">
+<h3>Cricket on TV</h3>
+<p class="line">A sensor on the bat sends each shot&#x27;s numbers to the live broadcast.</p>
+<p class="meta"><a class="name" href="https://spektacom.com/product">Bat sensor at Spektacom</a><span class="kind">Built at work</span></p>
+</li>
+<li class="card">
+<h3>A festival day</h3>
+<p class="line">Helps you choose which talks to see at a two-day festival.</p>
+<p class="meta"><a class="name" href="https://and.github.io/lefe26/v3/">Lecture Festival picker</a><span class="kind">Website</span></p>
+</li>
 </ul>
 </section>
 </main>
 
-<footer style="padding-top: 32px">
-<ul aria-label="Contact and links" style="display: flex; flex-wrap: wrap; gap: 4px 32px; font-size: 16px">
-<li><a href="https://and.github.io/" style="display: inline-block; padding: 13px 0">Blog: and.github.io</a></li>
-<li><a href="mailto:anands.email.id@gmail.com" style="display: inline-block; padding: 13px 0">Email: anands.email.id@gmail.com</a></li>
-<li><a href="https://www.linkedin.com/in/anandhms/" style="display: inline-block; padding: 13px 0">LinkedIn</a></li>
-<li><a href="https://github.com/and" style="display: inline-block; padding: 13px 0">GitHub</a></li>
+<footer>
+<ul aria-label="Contact and links">
+<li><a href="https://and.github.io/">Blog: and.github.io</a></li>
+<li><a href="mailto:anands.email.id@gmail.com">Email: anands.email.id@gmail.com</a></li>
+<li><a href="https://www.linkedin.com/in/anandhms/">LinkedIn</a></li>
+<li><a href="https://github.com/and">GitHub</a></li>
 </ul>
 </footer>
 
-</div>
 </div>
 </body>
 </html>
