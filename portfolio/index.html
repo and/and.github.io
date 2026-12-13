@@ -118,6 +118,32 @@ a.name::before{content:"";position:absolute;inset:0;border-radius:14px}
 footer{padding-top:2rem}
 footer ul{display:flex;flex-wrap:wrap;gap:0.25rem 2rem}
 footer a{display:inline-block;padding:0.8125rem 0;overflow-wrap:anywhere}
+/* Small animations, only for readers who have not asked their device to reduce motion. */
+@media (prefers-reduced-motion:no-preference){
+body,section,.card,.tiles a,.kind,.badge,.tools button{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .15s ease,transform .18s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--deep)}30%{box-shadow:0 0 0 4px var(--deep)}100%{box-shadow:0 0 0 4px transparent}}
+@keyframes turn{from{transform:rotate(-90deg) scale(.6);opacity:0}}
+h1{animation:rise .6s ease backwards}
+.lede{animation:rise .6s ease .08s backwards}
+.scale{animation:rise .6s ease .14s backwards}
+.tiles li{animation:rise .5s ease backwards}
+.tiles li:nth-child(1){animation-delay:.16s}.tiles li:nth-child(2){animation-delay:.2s}.tiles li:nth-child(3){animation-delay:.24s}.tiles li:nth-child(4){animation-delay:.28s}.tiles li:nth-child(5){animation-delay:.32s}.tiles li:nth-child(6){animation-delay:.36s}.tiles li:nth-child(7){animation-delay:.4s}
+.tiles svg{transition:transform .2s ease}
+.tiles a:hover{transform:translateY(-3px)}
+.tiles a:hover svg{transform:scale(1.15)}
+.card:has(a:hover){transform:translateY(-3px)}
+.tools button:active{transform:scale(.92)}
+#mode-btn.turn svg{animation:turn .35s ease}
+section:target{animation:ring 1.2s ease-out}
+html.anim section:not(.in){opacity:0;transform:translateY(14px)}
+html.anim section.in{animation:rise .5s ease backwards}
+html.anim section.in:target{animation:rise .5s ease backwards,ring 1.2s ease-out .3s}
+html.anim section.in .badge{animation:pop .45s ease .15s backwards}
+html.anim section.in .card{animation:rise .45s ease backwards}
+html.anim section.in .card:nth-child(1){animation-delay:.1s}html.anim section.in .card:nth-child(2){animation-delay:.16s}html.anim section.in .card:nth-child(3){animation-delay:.22s}html.anim section.in .card:nth-child(4){animation-delay:.28s}html.anim section.in .card:nth-child(5){animation-delay:.34s}
+}
 @media (forced-colors:active){
 .badge{border:1px solid CanvasText;forced-color-adjust:none;background:Canvas;color:CanvasText}
 section,.card,.tiles a,.kind{border:1px solid CanvasText}
@@ -130,6 +156,8 @@ body{font-size:11pt}
 .page{max-width:none;padding:0;gap:6mm}
 .skip,nav,.up,.badge,.tools{display:none}
 html{font-size:100% !important}
+*{animation:none !important;transition:none !important}
+html.anim section{opacity:1 !important;transform:none !important}
 header{padding:0 0 4mm}
 h1{font-size:26pt}
 .lede{font-size:12pt}
@@ -427,9 +455,18 @@ footer a{padding:1mm 0}
   function dark() { var a = root.getAttribute("data-theme"); return a ? a === "dark" : !!(mq && mq.matches); }
   var MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
   function sync() { var d = dark(), l = d ? "Light mode" : "Dark mode"; mb.querySelector("svg").innerHTML = d ? SUN : MOON; mb.setAttribute("aria-label", l); mb.title = l; }
-  mb.addEventListener("click", function () { var n = dark() ? "light" : "dark"; root.setAttribute("data-theme", n); try { localStorage.setItem("siteMode", n); } catch (e) {} sync(); });
+  mb.addEventListener("click", function () { var n = dark() ? "light" : "dark"; root.setAttribute("data-theme", n); try { localStorage.setItem("siteMode", n); } catch (e) {} sync(); mb.classList.remove("turn"); void mb.offsetWidth; mb.classList.add("turn"); });
   if (mq && mq.addEventListener) mq.addEventListener("change", sync);
   tools.hidden = false; sync();
+  // Each area rises into place the first time it scrolls into view. Skipped when the reader prefers reduced motion.
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    root.classList.add("anim");
+    document.querySelectorAll("main section").forEach(function (sec) { io.observe(sec); });
+  }
 })();
 </script>
 </body>
