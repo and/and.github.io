@@ -1,5 +1,5 @@
 <li class="t-{{ include.t.topic | default: 'utilities' }}"><a class="try-card" href="{{ include.t.url | relative_url }}">
   {%- if include.t.img %}<span class="try-pic{% if include.t.fit %} fit{% endif %}"><img src="{{ include.t.img | relative_url }}" alt="" loading="lazy" decoding="async"></span>{% endif -%}
   <span class="try-body"><span class="try-name">{{ include.t.name }}</span><span class="try-line">{{ include.t.line }}</span>
-  {%- if include.t.where %}<span class="try-where">{% for w in include.t.where %}<span>{{ w }}</span>{% endfor %}</span>{% endif -%}
+  {%- if include.t.where or include.t.kind == "browser" %}<span class="try-where">{% if include.t.kind == "browser" %}<span class="here">In your browser</span>{% endif %}{% for w in include.t.where %}<span>{{ w }}</span>{% endfor %}</span>{% endif -%}
   </span></a></li>

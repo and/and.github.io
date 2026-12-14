@@ -1,5 +1,6 @@
 # Things to try, shown at the top of the home page. Each card links straight to the tool.
 #   kind:  browser = runs on this site, nothing to install; app = something you install
+#          All cards share one grid: apps come first, browser ones come last and carry an "In your browser" label.
 #   topic: sets the card's colour (must be one of the site's topics)
 #   where: short labels shown on the card (what it is, or where it runs)
 #   img:   picture at the top of the card, cropped to 16:10 so it fills the frame
