@@ -108,6 +108,12 @@ h2{font-size:2rem;line-height:1.1;color:var(--deep);overflow-wrap:break-word}
 .card:has(a:hover){box-shadow:0 0 0 2px var(--deep)}
 .card:has(a:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .card:has(a:focus-visible) a{outline:none}
+.pic{aspect-ratio:16/10;margin:-0.375rem -0.375rem 0.25rem;border-radius:9px;overflow:hidden;background:var(--tint)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.pic.photo img{object-position:center}
+.pic.none{display:flex;align-items:center;justify-content:center;color:var(--deep)}
+.pic.none svg{opacity:.45}
+.pic.fit img{object-fit:contain;object-position:center;padding:0.5rem 0.5rem 0}
 h3{font-size:1.3125rem;line-height:1.2;color:var(--ink);overflow-wrap:break-word}
 .line{font-size:0.9375rem;color:var(--body);flex-grow:1}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem}
@@ -154,7 +160,7 @@ section,.card,.tiles a,.kind{border:1px solid CanvasText}
 @page{margin:15mm}
 body{font-size:11pt}
 .page{max-width:none;padding:0;gap:6mm}
-.skip,nav,.up,.badge,.tools{display:none}
+.skip,nav,.up,.badge,.tools,.pic{display:none}
 html{font-size:100% !important}
 *{animation:none !important;transition:none !important}
 html.anim section{opacity:1 !important;transform:none !important}
@@ -225,21 +231,25 @@ footer a{padding:1mm 0}
 </div>
 <ul class="cards">
 <li class="card">
+<div class="pic fit"><img src="img/anchor.webp" alt="A recreation of Anchor&#x27;s Mac wallpaper beside an iPhone lock screen. Both say 42% of today went to DSA and exercise, with a progress bar for each goal." width="760" height="359" loading="lazy" decoding="async"></div>
 <h3>Staying on task</h3>
 <p class="line">Notices when I wander off my plan for the day and nudges me back.</p>
 <p class="meta"><a class="name" href="https://and.github.io/utilities/anchor/">Anchor</a><span class="kind">App</span></p>
 </li>
 <li class="card">
+<div class="pic fit"><img src="img/sand-timer.webp" alt="The sand timer: an hourglass with sand falling from the top chamber into a pile below, and the time left shown in its base." width="260" height="492" loading="lazy" decoding="async" data-anim="img/sand-timer-anim.webp"></div>
 <h3>Focus time</h3>
 <p class="line">An hourglass on the Mac screen for 25 minutes of focused work.</p>
 <p class="meta"><a class="name" href="https://and.github.io/utilities/sand-timer/">Sand Timer</a><span class="kind">App</span></p>
 </li>
 <li class="card">
+<div class="pic fill"><img src="img/memory-span.webp" alt="The memory.span start screen: three game cards (Digits, Reverse and Pointers), a Practice and Live switch, and a demo of the Digits game." width="760" height="640" loading="lazy" decoding="async"></div>
 <h3>Your memory</h3>
 <p class="line">A short game that measures how many things you can hold in your head.</p>
 <p class="meta"><a class="name" href="https://and.github.io/games/memory-span/">memory.span</a><span class="kind">Game</span></p>
 </li>
 <li class="card">
+<div class="pic fill"><img src="img/scattered-notes.webp" alt="The Scattered Notes dashboard: counters for overdue, today, upcoming and open to-dos, then an Overdue section, a Today section and the next 14 days." width="760" height="501" loading="lazy" decoding="async"></div>
 <h3>Loose thoughts</h3>
 <p class="line">Jot a note quickly; a dashboard gathers the to-dos for you.</p>
 <p class="meta"><a class="name" href="https://and.github.io/utilities/scattered-notes/">Scattered Notes</a><span class="kind">App</span></p>
@@ -258,16 +268,19 @@ footer a{padding:1mm 0}
 </div>
 <ul class="cards">
 <li class="card">
+<div class="pic fit"><img src="img/walkabi.webp" alt="The Today screen on an iPhone: 6,420 of 10,500 steps, the next walk at 6:00 pm, a Start walk button and today&#x27;s walks with their checkpoints." width="427" height="760" loading="lazy" decoding="async"></div>
 <h3>Daily steps</h3>
 <p class="line">Keeps ringing during your walk hours until you actually walk.</p>
 <p class="meta"><a class="name" href="https://walkabi.com/">Walkabi</a><span class="kind">App</span></p>
 </li>
 <li class="card">
+<div class="pic fit"><img src="img/trace.webp" alt="Trace&#x27;s Today screen: a day of heart rate as a line, with a logged activity drawn as a shaded band across its duration." width="350" height="760" loading="lazy" decoding="async"></div>
 <h3>Your heartbeat</h3>
 <p class="line">Shows how my heart rate changes through the day.</p>
 <p class="meta"><a class="name" href="https://and.github.io/utilities/trace/">Heart-rate trace</a><span class="kind">Tool</span></p>
 </li>
 <li class="card">
+<div class="pic fit"><img src="img/leg-tracker.webp" alt="The Workout tab on Day 2 of 28, with a list of eight exercises, two of them ticked, and a Complete Workout button showing 2 of 8." width="658" height="760" loading="lazy" decoding="async"></div>
 <h3>Stronger legs</h3>
 <p class="line">Keeps track of a 28-day leg strength programme.</p>
 <p class="meta"><a class="name" href="https://and.github.io/utilities/exercise-tracker/">Leg strength tracker</a><span class="kind">Tool</span></p>
@@ -286,26 +299,31 @@ footer a{padding:1mm 0}
 </div>
 <ul class="cards">
 <li class="card">
+<div class="pic fit"><img src="img/meeting-alerts.webp" alt="The Meeting Alerts panel for a meeting called Quarterly planning review: the time, a &quot;Starting in 2 min&quot; label, the video call link, the room, the attendees and their replies, and Snooze and Join buttons." width="553" height="760" loading="lazy" decoding="async"></div>
 <h3>Meetings</h3>
 <p class="line">Alerts on the Mac so a meeting does not slip past.</p>
 <p class="meta"><a class="name" href="https://and.github.io/utilities/meeting-alerts/">Meeting Alerts</a><span class="kind">App</span></p>
 </li>
 <li class="card">
+<div class="pic photo"><img src="img/busy-light.webp" alt="A laptop with a green light bar on top of the screen." width="232" height="174" loading="lazy" decoding="async"></div>
 <h3>Do not disturb</h3>
 <p class="line">A light on the laptop that tells colleagues whether I am free or busy.</p>
 <p class="meta"><a class="name" href="https://and.github.io/making/pomodoro-availability-light/">Busy light</a><span class="kind">Gadget</span></p>
 </li>
 <li class="card">
+<div class="pic fit"><img src="img/sandpaper.webp" alt="Before and after. Before: a merge conflict whose two sides look almost the same. After clicking Show differences: matching lines are faded and only the words that differ are highlighted." width="880" height="760" loading="lazy" decoding="async"></div>
 <h3>Confusing websites</h3>
 <p class="line">Small fixes for the annoying parts of websites, made with a community.</p>
 <p class="meta"><a class="name" href="https://and.github.io/utilities/sandpaper/">Sandpaper</a><span class="kind">Browser add-on</span></p>
 </li>
 <li class="card">
+<div class="pic fill"><img src="img/dsaviz.webp" alt="The visualiser stepping through a function: the code on the left with the line that just ran highlighted, and on the right the variables and linked-list nodes drawn as boxes and arrows." width="760" height="433" loading="lazy" decoding="async"></div>
 <h3>Learning to code</h3>
 <p class="line">Runs code one line at a time and draws what is happening.</p>
 <p class="meta"><a class="name" href="https://and.github.io/dsa/dsaviz/">Python visualiser</a><span class="kind">Website</span></p>
 </li>
 <li class="card">
+<div class="pic none" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg></div>
 <h3>Adverts that follow the rules</h3>
 <p class="line">Checks whether an advert follows the brand&#x27;s guidelines.</p>
 <p class="meta"><a class="name" href="https://rocketium.ai/academy/all/how-rocketium-achieves-90-brand-compliance-accuracy">Brand Compliance AI</a><span class="kind">Built at work</span></p>
@@ -324,16 +342,19 @@ footer a{padding:1mm 0}
 </div>
 <ul class="cards">
 <li class="card">
+<div class="pic photo"><img src="img/pet-bowl.webp" alt="The glazed bowl on a windowsill: white inside, with the bare terracotta rim and outer wall showing." width="570" height="760" loading="lazy" decoding="async"></div>
 <h3>Feeding the cats</h3>
 <p class="line">A ceramic bowl with a water moat that keeps ants out.</p>
 <p class="meta"><a class="name" href="https://and.github.io/making/ant-proof-pet-bowl/">Ant-proof pet bowl</a><span class="kind">Made by hand</span></p>
 </li>
 <li class="card">
+<div class="pic fit"><img src="img/toothbrush.webp" alt="A render of a modular three-part toothbrush with interchangeable heads, necks and handles." width="760" height="760" loading="lazy" decoding="async"></div>
 <h3>Toothbrush heads</h3>
 <p class="line">A shared fitting so brush heads and handles from different makers fit each other.</p>
 <p class="meta"><a class="name" href="https://and.github.io/making/open-toothbrush-connector-standard/">Open toothbrush connector</a><span class="kind">Proposal</span></p>
 </li>
 <li class="card">
+<div class="pic fit"><img src="img/battery-alert.webp" alt="The Battery Alert home screen: a ring of green ticks around 100% with &quot;Charged&quot; underneath, an alert threshold slider set to 19%, and switches for monitoring and a full-charge alert." width="340" height="760" loading="lazy" decoding="async"></div>
 <h3>Phone battery</h3>
 <p class="line">An alarm when the phone battery is low, or full while charging.</p>
 <p class="meta"><a class="name" href="https://and.github.io/utilities/battery-alert/">Battery Alert</a><span class="kind">App</span></p>
@@ -352,16 +373,19 @@ footer a{padding:1mm 0}
 </div>
 <ul class="cards">
 <li class="card">
+<div class="pic none" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M15 15c3-.4 7 1.2 7 5"/></svg></div>
 <h3>Honest feedback</h3>
 <p class="line">Friends tell you, anonymously, what they really think. 13,000+ people used it.</p>
 <p class="meta"><span class="name">WhatIsWrongWith.me</span><span class="kind">Website</span></p>
 </li>
 <li class="card">
+<div class="pic fit"><img src="img/halo.webp" alt="Halo&#x27;s main screen on iPhone: my status set to Available, an auto-set row showing Driving and Low Battery, and who sees my status: Family sees the full status and Work sees only Busy." width="427" height="760" loading="lazy" decoding="async"></div>
 <h3>When to call</h3>
 <p class="line">Shows your contacts that you are busy or driving before they ring.</p>
 <p class="meta"><a class="name" href="https://and.github.io/halo/">Halo</a><span class="kind">App</span></p>
 </li>
 <li class="card">
+<div class="pic none" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M15 15c3-.4 7 1.2 7 5"/></svg></div>
 <h3>A classroom game</h3>
 <p class="line">The school pen-flicking game, playable online with friends.</p>
 <p class="meta"><a class="name" href="https://penfightclub.com/">Pen Fight Club</a><span class="kind">Game</span></p>
@@ -380,21 +404,25 @@ footer a{padding:1mm 0}
 </div>
 <ul class="cards">
 <li class="card">
+<div class="pic none" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg></div>
 <h3>Staying alert at the wheel</h3>
 <p class="line">A phone dashcam that warns about collisions, lane drift and drowsiness.</p>
 <p class="meta"><a class="name" href="https://and.github.io/dashcam/">Driver Safety AI</a><span class="kind">App</span></p>
 </li>
 <li class="card">
+<div class="pic fill"><img src="img/pothole-map.webp" alt="An illustration of a street map with six round markers. Larger, redder markers are more severe jolts, and each is labelled with its impact score." width="760" height="545" loading="lazy" decoding="async"></div>
 <h3>Potholes</h3>
 <p class="line">A phone in the car records every jolt and where it happened.</p>
 <p class="meta"><a class="name" href="https://and.github.io/utilities/pothole-map/">Pothole Map</a><span class="kind">App</span></p>
 </li>
 <li class="card">
+<div class="pic fill"><img src="img/clutch-run.webp" alt="The Clutch Run start screen on a laptop: choices for clutch mode, key layout, road, time and weather." width="760" height="511" loading="lazy" decoding="async"></div>
 <h3>Driving a manual car</h3>
 <p class="line">A driving game about changing gear at the right time.</p>
 <p class="meta"><a class="name" href="https://and.github.io/cars/clutch-run/">Clutch Run</a><span class="kind">Game</span></p>
 </li>
 <li class="card">
+<div class="pic fit"><img src="img/rev-counter.webp" alt="A rev counter dial numbered 0 to 7, in thousands of revolutions per minute, with the needle near 6 and a red band from 6 to 7." width="630" height="633" loading="lazy" decoding="async"></div>
 <h3>The rev counter</h3>
 <p class="line">An interactive note on what the dial is telling you.</p>
 <p class="meta"><a class="name" href="https://and.github.io/cars/rev-counter/">Reading the rev counter</a><span class="kind">Explainer</span></p>
@@ -413,11 +441,13 @@ footer a{padding:1mm 0}
 </div>
 <ul class="cards">
 <li class="card">
+<div class="pic none" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
 <h3>Cricket on TV</h3>
 <p class="line">A sensor on the bat sends each shot&#x27;s numbers to the live broadcast.</p>
 <p class="meta"><a class="name" href="https://spektacom.com/product">Bat sensor at Spektacom</a><span class="kind">Built at work</span></p>
 </li>
 <li class="card">
+<div class="pic fill"><img src="img/lecture-festival.webp" alt="The Lecture Festival talk picker on a desktop: the programme laid out by day and hall, with talks to choose from." width="760" height="487" loading="lazy" decoding="async"></div>
 <h3>A festival day</h3>
 <p class="line">Helps you choose which talks to see at a two-day festival.</p>
 <p class="meta"><a class="name" href="https://and.github.io/lefe26/v3/">Lecture Festival picker</a><span class="kind">Website</span></p>
@@ -458,6 +488,15 @@ footer a{padding:1mm 0}
   mb.addEventListener("click", function () { var n = dark() ? "light" : "dark"; root.setAttribute("data-theme", n); try { localStorage.setItem("siteMode", n); } catch (e) {} sync(); mb.classList.remove("turn"); void mb.offsetWidth; mb.classList.add("turn"); });
   if (mq && mq.addEventListener) mq.addEventListener("change", sync);
   tools.hidden = false; sync();
+  // The sand timer picture runs while you point at or tab to its card. Skipped when the reader prefers reduced motion.
+  if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    document.querySelectorAll("img[data-anim]").forEach(function (img) {
+      var still = img.getAttribute("src"), moving = img.dataset.anim, card = img.closest(".card");
+      function on() { img.src = moving; } function off() { img.src = still; }
+      card.addEventListener("mouseenter", on); card.addEventListener("mouseleave", off);
+      card.addEventListener("focusin", on); card.addEventListener("focusout", off);
+    });
+  }
   // Each area rises into place the first time it scrolls into view. Skipped when the reader prefers reduced motion.
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!calm && "IntersectionObserver" in window) {
