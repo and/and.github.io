@@ -1,0 +1,9 @@
+<svg viewBox="37.5 18.5 85.0 71.0" role="img" aria-label="Line drawing of a meeting alert panel: a label showing the meeting is about to start, three lines of details, and a blue Join button next to a Snooze button">
+<rect class="body" x="40" y="21" width="80" height="66" rx="6"/>
+<rect class="tint-strong" x="50" y="30" width="30" height="8" rx="4"/>
+<rect class="water thin" x="50" y="30" width="30" height="8" rx="4"/>
+<path class="ln thin" d="M50 47 H104 M50 54 H92 M50 61 H98" opacity=".6"/>
+<rect class="ln thin" x="52" y="70" width="28" height="11" rx="3"/>
+<rect class="tint-strong" x="86" y="70" width="26" height="11" rx="3"/>
+<rect class="water thin" x="86" y="70" width="26" height="11" rx="3"/>
+</svg>

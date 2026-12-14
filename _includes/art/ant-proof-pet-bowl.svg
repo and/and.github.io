@@ -1,0 +1,23 @@
+<svg viewBox="7.5 15.5 145.0 75.0" role="img" aria-label="Line drawing of the bowl from above and the side: an oval ceramic dish holding water, a round food bowl standing off-centre inside it, and an ant on the outer rim">
+<!-- water in the moat: the space between the dish wall and the food bowl -->
+<path class="tint" fill-rule="evenodd" d="M16 48 A64 26.5 0 1 0 144 48 A64 26.5 0 1 0 16 48 Z M68 46 A30 13 0 1 0 128 46 A30 13 0 1 0 68 46 Z"/>
+<path class="water" d="M26 54 q5 -2.5 10 0 t10 0"/>
+<path class="water thin" d="M34 61 q5 -2.5 10 0 t10 0" opacity=".7"/>
+<!-- outer dish: front wall, rim and inner lip -->
+<path class="ln" d="M10 48 V58 A70 30 0 0 0 150 58 V48"/>
+<ellipse class="ln" cx="80" cy="48" rx="70" ry="30"/>
+<ellipse class="ln thin" cx="80" cy="48" rx="64" ry="26.5"/>
+<!-- food bowl, off-centre, with its own wall and rim -->
+<path class="body" d="M68 46 V52 A30 13 0 0 0 128 52 V46 A30 13 0 0 0 68 46 Z"/>
+<ellipse class="ln thin" cx="98" cy="46.5" rx="25.5" ry="10.5"/>
+<!-- food -->
+<circle class="kib" cx="86" cy="47" r="2.6"/><circle class="kib" cx="93" cy="44.5" r="2.6"/>
+<circle class="kib" cx="100" cy="47.5" r="2.6"/><circle class="kib" cx="107" cy="45" r="2.6"/>
+<circle class="kib" cx="96" cy="50" r="2.6"/><circle class="kib" cx="104" cy="51" r="2.6"/>
+<circle class="kib" cx="112" cy="48.5" r="2.6"/>
+<!-- ant on the outer rim, stopped at the water -->
+<g class="ln thin" transform="rotate(-30 24 30) translate(13 22)">
+<circle cx="3" cy="8" r="2.3"/><circle cx="9" cy="8" r="2.7"/><circle cx="15" cy="8" r="3.1"/>
+<path d="M3 10 L1.5 12.5 M9 10.5 L9 12.5 M14 11 L15.5 12.5 M3.5 6 L2 3 M9 5.5 L9 3 M14.5 5.5 L16 3 M17.5 6.5 L21 4 M17.5 9 L21 10.5"/>
+</g>
+</svg>

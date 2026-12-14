@@ -1,0 +1,15 @@
+<svg viewBox="5.0 18.0 147.5 68.5" role="img" aria-label="Line drawing of three scattered notes on the left, with lines from each leading into a single dashboard on the right that lists the items with one highlighted in blue">
+<rect class="body" x="10" y="22" width="30" height="24" rx="3" transform="rotate(-6 25 34)"/>
+<path class="ln thin" d="M16 30 H32 M16 36 H28" opacity=".6" transform="rotate(-6 25 34)"/>
+<rect class="body" x="30" y="50" width="30" height="24" rx="3" transform="rotate(5 45 62)"/>
+<path class="ln thin" d="M36 58 H52 M36 64 H48" opacity=".6" transform="rotate(5 45 62)"/>
+<rect class="body" x="8" y="62" width="26" height="20" rx="3" transform="rotate(-3 21 72)"/>
+<path class="ln thin" d="M13 69 H27" opacity=".6" transform="rotate(-3 21 72)"/>
+<path class="water thin" d="M42 34 Q74 34 92 40 M62 62 Q78 58 92 52 M36 74 Q72 74 92 64"/>
+<rect class="body" x="94" y="24" width="56" height="60" rx="5"/>
+<path class="ln thin" d="M102 34 H130" opacity=".6"/>
+<rect class="tint-strong" x="102" y="42" width="40" height="8" rx="2"/>
+<rect class="water thin" x="102" y="42" width="40" height="8" rx="2"/>
+<circle class="ln thin" cx="105.5" cy="60" r="2.5"/><path class="ln thin" d="M111 60 H140" opacity=".6"/>
+<circle class="ln thin" cx="105.5" cy="71" r="2.5"/><path class="ln thin" d="M111 71 H134" opacity=".6"/>
+</svg>

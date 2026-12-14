@@ -1,0 +1,15 @@
+<svg viewBox="21.5 16.5 116.0 68.0" role="img" aria-label="Line drawing of a toothbrush taken apart, vertical: the top half of a handle with a socket, a brush head on a threaded stem, and the round connector seen end-on">
+<path class="body" d="M24 74 V33 A7 7 0 0 1 38 33 V74 l-3.5 3.5 l-3.5 -3.5 l-3.5 3.5 l-3.5 -3.5 Z"/>
+<rect class="tint-strong" x="27" y="26" width="8" height="12"/>
+<path class="water" d="M27 38 V26 M35 38 V26"/>
+<path class="ln thin" d="M31 48 V64" opacity=".6"/>
+<path class="ln thin" d="M75 26 V20 M78 26 V19 M81 26 V20"/>
+<rect class="body" x="72" y="26" width="12" height="24" rx="6"/>
+<path class="body" d="M76 50 V60 H80 V50"/>
+<rect class="tint-strong" x="75.5" y="60" width="5" height="22"/>
+<path class="water" d="M75.5 60 V82 H80.5 V60"/>
+<path class="water thin" d="M75.5 65 H80.5 M75.5 70 H80.5 M75.5 75 H80.5"/>
+<circle class="body" cx="125" cy="54" r="10"/>
+<circle class="tint-strong" cx="125" cy="54" r="4"/>
+<circle class="water" cx="125" cy="54" r="4"/>
+</svg>

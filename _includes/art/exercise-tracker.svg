@@ -1,0 +1,14 @@
+<svg viewBox="37.5 18.5 85.0 71.0" role="img" aria-label="Line drawing of a workout checklist: a progress bar partly filled in blue above three exercises, two of them ticked">
+<rect class="body" x="40" y="21" width="80" height="66" rx="6"/>
+<rect class="ln thin" x="50" y="30" width="60" height="7" rx="3.5"/>
+<rect class="tint-strong" x="50" y="30" width="20" height="7" rx="3.5"/>
+<rect class="water thin" x="50" y="30" width="20" height="7" rx="3.5"/>
+<circle class="tint-strong" cx="58" cy="52" r="5"/><circle class="water thin" cx="58" cy="52" r="5"/>
+<path class="water thin" d="M55.6 52.2 L57.4 54 L60.6 50.4"/>
+<path class="ln thin" d="M70 52 H108" opacity=".6"/>
+<circle class="tint-strong" cx="58" cy="65" r="5"/><circle class="water thin" cx="58" cy="65" r="5"/>
+<path class="water thin" d="M55.6 65.2 L57.4 67 L60.6 63.4"/>
+<path class="ln thin" d="M70 65 H100" opacity=".6"/>
+<circle class="ln thin" cx="58" cy="78" r="5"/>
+<path class="ln thin" d="M70 78 H104" opacity=".6"/>
+</svg>

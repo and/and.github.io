@@ -1,0 +1,14 @@
+<svg viewBox="7.5 21.5 151.0 68.0" role="img" aria-label="Line drawing of a gear stick gate with five positions, the stick resting in one of them shown in blue, a rev counter dial on the left and three pedals on the right with the clutch pedal in blue">
+<circle class="body" cx="28" cy="58" r="18"/>
+<path class="ln thin" d="M15.5 68 L18 66 M12 58 H15 M15.5 48 L18 50 M28 42 V45 M40.5 48 L38 50" opacity=".6"/>
+<path class="water thin" d="M41 58 H44 M40.5 68 L38 66"/>
+<path class="water" d="M28 58 L37 49"/>
+<circle class="ln thin" cx="28" cy="58" r="1.6"/>
+<rect class="body" x="58" y="24" width="48" height="62" rx="8"/>
+<path class="ln" d="M70 36 V74 M82 36 V74 M94 36 V74 M70 55 H94"/>
+<circle class="tint-strong" cx="70" cy="36" r="5.5"/><circle class="water" cx="70" cy="36" r="5.5"/>
+<rect class="tint-strong" x="118" y="62" width="9" height="22" rx="2"/><rect class="water thin" x="118" y="62" width="9" height="22" rx="2"/>
+<rect class="body" x="131" y="58" width="9" height="26" rx="2"/>
+<rect class="body" x="144" y="54" width="9" height="30" rx="2"/>
+<path class="ln thin" d="M114 87 H156" opacity=".6"/>
+</svg>

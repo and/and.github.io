@@ -1,0 +1,10 @@
+<svg viewBox="25.5 21.5 109.0 65.0" role="img" aria-label="Line drawing of a table with a header row and three rows of values, one row shaded blue and one of its cells outlined in blue as the value being filled in">
+<rect class="body" x="28" y="24" width="104" height="60" rx="4"/>
+<rect class="tint" x="28" y="60" width="104" height="12"/>
+<path class="ln thin" d="M28 36 H132"/>
+<path class="ln thin" d="M28 48 H132 M28 60 H132 M28 72 H132 M54 24 V84 M80 24 V84 M106 24 V84" opacity=".6"/>
+<path class="ln" d="M35 30 H47 M61 30 H73 M87 30 H99 M113 30 H125"/>
+<path class="ln thin" d="M36 42 H44 M62 42 H68 M88 42 H97 M114 42 H120 M36 54 H44 M62 54 H70 M88 54 H94 M114 54 H122 M36 66 H44 M62 66 H69"/>
+<rect class="water" x="80" y="60" width="26" height="12"/>
+<path class="water thin" d="M88 63.5 V68.5"/>
+</svg>

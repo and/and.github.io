@@ -187,6 +187,19 @@ pre code{padding:0;background:transparent;font-size:1em}
 .post-topics a:hover{color:var(--text)}
 .post-row .post-meta{font-family:var(--mono);font-size:.9375rem;padding-top:2px}
 .pin{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--text);font-size:.8125rem;font-weight:600;vertical-align:middle;letter-spacing:.02em}
+/* ---- Post thumbnails: line drawings from _includes/art, the same ones as on the resume ---- */
+.post-row{align-items:flex-start}
+.post-art{flex-shrink:0;align-self:center;width:8.25rem;height:4.5rem;margin-left:8px;color:var(--text)}
+.post-art svg{display:block;width:100%;height:100%;overflow:visible}
+.post-art svg *{vector-effect:non-scaling-stroke}
+.post-art .ln{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.post-art .water{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.post-art .thin{stroke-width:1.1}
+.post-art .tint{fill:var(--accent);fill-opacity:.16;stroke:none}
+.post-art .tint-strong{fill:var(--accent);fill-opacity:.32;stroke:none}
+.post-art .body{fill:var(--bg);stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.post-art .kib{fill:currentColor;stroke:none}
+@media (max-width:600px){.post-art{display:none}}
 /* ---- Front page: tool cards with a picture and where each one runs ---- */
 .section-note{max-width:var(--measure);margin:-4px 0 14px;font-size:1.0625rem;line-height:1.5;color:var(--muted)}
 .try-section + .try-section{padding-top:36px}

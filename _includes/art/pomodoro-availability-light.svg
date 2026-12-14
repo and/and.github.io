@@ -1,0 +1,11 @@
+<svg viewBox="28.5 13.5 103.0 77.0" role="img" aria-label="Line drawing of a laptop with a light bar sitting on top of its screen. The bar has tick marks like a countdown, part of it lit, with short rays above it">
+<g>
+<rect class="ln" x="41" y="36" width="78" height="38" rx="3"/>
+<path class="ln thin" d="M50 46 H80 M50 53 H98 M50 60 H74" opacity=".6"/>
+<path class="ln" d="M41 74 L31 85 H129 L119 74 M31 85 V88 H129 V85"/>
+<rect class="tint-strong" x="52" y="26" width="26" height="8" rx="2"/>
+<rect class="ln" x="52" y="26" width="56" height="8" rx="2"/>
+<path class="ln thin" d="M60 26 V34 M68 26 V34 M76 26 V34 M84 26 V34 M92 26 V34 M100 26 V34"/>
+<path class="water" d="M58 21 L56 17 M68 21 V16 M80 21 V16 M92 21 L94 17"/>
+</g>
+</svg>

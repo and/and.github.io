@@ -1,0 +1,8 @@
+<svg viewBox="23.5 19.5 113.0 67.0" role="img" aria-label="Line drawing of a baking tray of peanuts in their shells, a few of them shaded blue, with wavy lines of heat rising above the tray">
+<path class="water thin" d="M52 38 q-4 -4 0 -8 q4 -4 0 -8 M80 38 q-4 -4 0 -8 q4 -4 0 -8 M108 38 q-4 -4 0 -8 q4 -4 0 -8"/>
+<rect class="body" x="26" y="46" width="108" height="38" rx="6"/>
+<rect class="ln thin" x="32" y="51" width="96" height="28" rx="3" opacity=".6"/>
+<g transform="rotate(-20 46 60)"><path class="ln thin" d="M40 60 c0 -4 4.5 -3.6 6 -1.6 c1.5 -2 6 -2.4 6 1.6 c0 4 -4.5 3.6 -6 1.6 c-1.5 2 -6 2.4 -6 -1.6 Z"/></g><g transform="rotate(15 64 70)"><path class="ln thin" d="M58 70 c0 -4 4.5 -3.6 6 -1.6 c1.5 -2 6 -2.4 6 1.6 c0 4 -4.5 3.6 -6 1.6 c-1.5 2 -6 2.4 -6 -1.6 Z"/></g><g transform="rotate(-8 82 59)"><path class="ln thin" d="M76 59 c0 -4 4.5 -3.6 6 -1.6 c1.5 -2 6 -2.4 6 1.6 c0 4 -4.5 3.6 -6 1.6 c-1.5 2 -6 2.4 -6 -1.6 Z"/></g><g transform="rotate(25 100 70)"><path class="ln thin" d="M94 70 c0 -4 4.5 -3.6 6 -1.6 c1.5 -2 6 -2.4 6 1.6 c0 4 -4.5 3.6 -6 1.6 c-1.5 2 -6 2.4 -6 -1.6 Z"/></g><g transform="rotate(-15 116 60)"><path class="ln thin" d="M110 60 c0 -4 4.5 -3.6 6 -1.6 c1.5 -2 6 -2.4 6 1.6 c0 4 -4.5 3.6 -6 1.6 c-1.5 2 -6 2.4 -6 -1.6 Z"/></g>
+<g transform="rotate(15 64 70)"><path class="tint-strong" d="M58 70 c0 -4 4.5 -3.6 6 -1.6 c1.5 -2 6 -2.4 6 1.6 c0 4 -4.5 3.6 -6 1.6 c-1.5 2 -6 2.4 -6 -1.6 Z"/></g>
+<g transform="rotate(-15 116 60)"><path class="tint-strong" d="M110 60 c0 -4 4.5 -3.6 6 -1.6 c1.5 -2 6 -2.4 6 1.6 c0 4 -4.5 3.6 -6 1.6 c-1.5 2 -6 2.4 -6 -1.6 Z"/></g>
+</svg>

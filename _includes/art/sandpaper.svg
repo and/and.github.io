@@ -1,0 +1,11 @@
+<svg viewBox="11.5 19.5 137.0 69.0" role="img" aria-label="Line drawing of a browser window in which a jagged line passes under a sanding block and comes out as a smooth blue line">
+<rect class="body" x="14" y="22" width="132" height="64" rx="6"/>
+<path class="ln thin" d="M14 34 H146"/>
+<circle class="ln thin" cx="22" cy="28" r="1.4"/><circle class="ln thin" cx="28" cy="28" r="1.4"/><circle class="ln thin" cx="34" cy="28" r="1.4"/>
+<path class="ln" d="M24 66 l5 -7 l4 8 l5 -9 l4 8 l5 -8 l4 9 l5 -8 l4 7 l5 -6"/>
+<rect class="body" x="70" y="50" width="34" height="13" rx="2.5"/>
+<rect class="tint-strong" x="70" y="63" width="34" height="4" rx="1"/>
+<rect class="water thin" x="70" y="63" width="34" height="4" rx="1"/>
+<path class="ln thin" d="M79 46 l-4 -4 M87 45 v-5 M95 46 l4 -4" opacity=".6"/>
+<path class="water" d="M104 67 H136"/>
+</svg>

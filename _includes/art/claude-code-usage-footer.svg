@@ -1,0 +1,11 @@
+<svg viewBox="13.5 19.5 133.0 69.0" role="img" aria-label="Line drawing of a terminal window with a prompt and a few lines of text, and a footer along the bottom holding three small meters, each partly filled in blue">
+<rect class="body" x="16" y="22" width="128" height="64" rx="6"/>
+<path class="ln thin" d="M16 33 H144"/>
+<circle class="ln thin" cx="24" cy="27.5" r="1.4"/><circle class="ln thin" cx="30" cy="27.5" r="1.4"/><circle class="ln thin" cx="36" cy="27.5" r="1.4"/>
+<path class="ln" d="M24 42 L28 45 L24 48"/>
+<path class="ln thin" d="M34 45 H78 M24 55 H96 M24 62 H70" opacity=".6"/>
+<path class="ln thin" d="M16 70 H144"/>
+<rect class="ln thin" x="24" y="75.5" width="34" height="5" rx="2.5"/><rect class="tint-strong" x="24" y="75.5" width="24" height="5" rx="2.5"/>
+<rect class="ln thin" x="66" y="75.5" width="34" height="5" rx="2.5"/><rect class="tint-strong" x="66" y="75.5" width="11" height="5" rx="2.5"/>
+<rect class="ln thin" x="108" y="75.5" width="28" height="5" rx="2.5"/><rect class="tint-strong" x="108" y="75.5" width="17" height="5" rx="2.5"/>
+</svg>

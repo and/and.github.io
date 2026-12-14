@@ -10,4 +10,7 @@
     <div class="post-topics">{% for c in include.post.categories %}<a class="t-{{ c | slugify }}" href="{{ "/topics/" | relative_url }}#{{ c | slugify }}">{{ c }}</a>{% endfor %}</div>
     {%- endif %}
   </div>
+  {%- if site.data.art contains include.post.slug %}
+  <span class="post-art" aria-hidden="true">{% include art/{{ include.post.slug }}.svg %}</span>
+  {%- endif %}
 </li>
