@@ -2,7 +2,7 @@
 #   kind:  browser = runs on this site, nothing to install; app = something you install
 #   topic: sets the card's colour (must be one of the site's topics)
 #   where: short labels shown on the card (what it is, or where it runs)
-#   img:   picture at the top of the card; fit: true shows the whole picture (phone screens)
+#   img:   picture at the top of the card, cropped to 16:10 so it fills the frame
 
 - name: memory.span
   line: How many digits can you hold in your head?
@@ -33,7 +33,6 @@
   topic: health
   where: [iPhone, Android]
   img: /portfolio/img/walkabi.webp
-  fit: true
 - name: Sandpaper
   line: Small fixes for rough spots on websites.
   url: /utilities/sandpaper/
@@ -55,7 +54,6 @@
   topic: utilities
   where: [Mac]
   img: /portfolio/img/sand-timer.webp
-  fit: true
 - name: Battery Alert
   line: An alarm when your phone is low or full.
   url: /utilities/battery-alert/
@@ -63,7 +61,6 @@
   topic: utilities
   where: [Android]
   img: /portfolio/img/battery-alert.webp
-  fit: true
 - name: Anchor
   line: See where your attention really goes.
   url: /utilities/anchor/
@@ -71,4 +68,3 @@
   topic: utilities
   where: [How I built it]
   img: /portfolio/img/anchor.webp
-  fit: true
