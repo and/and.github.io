@@ -1,4 +1,4 @@
-<svg viewBox="15.5 24.5 138.0 59.0" role="img" aria-label="Line drawing of two rows of linked nodes, one black and one blue, with a zig-zag line weaving them together one from each row in turn">
+<svg preserveAspectRatio="xMidYMid meet" viewBox="15.5 24.5 138.0 59.0" role="img" aria-label="Line drawing of two rows of linked nodes, one black and one blue, with a zig-zag line weaving them together one from each row in turn">
 <path class="ln thin" d="M41 40 L53 68 M63 68 L75 40 M85 40 L97 68 M107 68 L119 40 M129 40 L141 68"/>
 <circle class="body" cx="38" cy="34" r="7"/><circle class="body" cx="80" cy="34" r="7"/><circle class="body" cx="124" cy="34" r="7"/>
 <circle class="tint-strong" cx="58" cy="74" r="7"/><circle class="water" cx="58" cy="74" r="7"/>

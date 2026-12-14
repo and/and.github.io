@@ -1,4 +1,4 @@
-<svg viewBox="7.5 15.5 145.0 75.0" role="img" aria-label="Line drawing of the bowl from above and the side: an oval ceramic dish holding water, a round food bowl standing off-centre inside it, and an ant on the outer rim">
+<svg preserveAspectRatio="xMidYMid meet" viewBox="7.5 15.5 145.0 75.0" role="img" aria-label="Line drawing of the bowl from above and the side: an oval ceramic dish holding water, a round food bowl standing off-centre inside it, and an ant on the outer rim">
 <!-- water in the moat: the space between the dish wall and the food bowl -->
 <path class="tint" fill-rule="evenodd" d="M16 48 A64 26.5 0 1 0 144 48 A64 26.5 0 1 0 16 48 Z M68 46 A30 13 0 1 0 128 46 A30 13 0 1 0 68 46 Z"/>
 <path class="water" d="M26 54 q5 -2.5 10 0 t10 0"/>

@@ -1,4 +1,4 @@
-<svg viewBox="31.5 19.5 96.0 61.0" role="img" aria-label="Line drawing of squares that grow in size, each one as big as the two before it added together, with a blue spiral curving through them and the newest square shaded blue">
+<svg preserveAspectRatio="xMidYMid meet" viewBox="31.5 19.5 96.0 61.0" role="img" aria-label="Line drawing of squares that grow in size, each one as big as the two before it added together, with a blue spiral curving through them and the newest square shaded blue">
 <rect class="body" x="34" y="22" width="56" height="56"/>
 <rect class="tint-strong" x="90" y="22" width="35" height="35"/><rect class="ln" x="90" y="22" width="35" height="35"/>
 <rect class="body" x="104" y="57" width="21" height="21"/>

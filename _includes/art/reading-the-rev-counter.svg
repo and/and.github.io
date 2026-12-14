@@ -1,4 +1,4 @@
-<svg viewBox="19.5 23.5 121.0 65.0" role="img" aria-label="Line drawing of a rev counter dial with tick marks around it, a blue needle pointing to the middle of the range, and the last stretch of the scale marked in blue as the redline">
+<svg preserveAspectRatio="xMidYMid meet" viewBox="19.5 23.5 121.0 65.0" role="img" aria-label="Line drawing of a rev counter dial with tick marks around it, a blue needle pointing to the middle of the range, and the last stretch of the scale marked in blue as the redline">
 <circle class="body" cx="80" cy="56" r="30"/>
 <path class="ln thin" d="M59.3 73.4 L63.1 70.1 M53.0 57.3 L58.0 57.1 M57.7 40.8 L61.8 43.6 M71.4 30.4 L73.0 35.1 M88.6 30.4 L87.0 35.1 M102.3 40.8 L98.2 43.6"/>
 <path class="water" d="M104.5 57.2 A24.5 24.5 0 0 1 98.8 71.7"/>

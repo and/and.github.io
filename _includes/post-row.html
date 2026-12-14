@@ -1,11 +1,19 @@
+{%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+{%- if include.excerpt %}
 <li class="post-row">
-  {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-  <div class="post-meta">{{ include.post.date | date: date_format }}</div>
+  <span class="post-art" aria-hidden="true">{% if site.data.art contains include.post.slug %}{% include art/{{ include.post.slug }}.svg %}{% endif %}</span>
   <div class="post-main">
     <a class="post-link" href="{{ include.post.url | relative_url }}"><h3 class="post-title">{{ include.post.title | escape }}{% if include.pinned %} <span class="pin">Pinned</span>{% endif %}</h3></a>
-    {%- if include.excerpt %}
     <p class="post-excerpt">{{ include.post.excerpt | strip_html | strip | truncatewords: 30 }}</p>
-    {%- endif %}
+    <div class="post-foot"><time class="post-meta" datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: date_format }}</time>
+    {%- if include.post.categories.size > 0 %}<div class="post-topics">{% for c in include.post.categories %}<a class="t-{{ c | slugify }}" href="{{ "/topics/" | relative_url }}#{{ c | slugify }}">{{ c }}</a>{% endfor %}</div>{% endif %}</div>
+  </div>
+</li>
+{%- else %}
+<li class="post-row compact">
+  <div class="post-meta">{{ include.post.date | date: date_format }}</div>
+  <div class="post-main">
+    <a class="post-link" href="{{ include.post.url | relative_url }}"><h3 class="post-title">{{ include.post.title | escape }}</h3></a>
     {%- if include.post.categories.size > 0 %}
     <div class="post-topics">{% for c in include.post.categories %}<a class="t-{{ c | slugify }}" href="{{ "/topics/" | relative_url }}#{{ c | slugify }}">{{ c }}</a>{% endfor %}</div>
     {%- endif %}
@@ -14,3 +22,4 @@
   <span class="post-art" aria-hidden="true">{% include art/{{ include.post.slug }}.svg %}</span>
   {%- endif %}
 </li>
+{%- endif %}

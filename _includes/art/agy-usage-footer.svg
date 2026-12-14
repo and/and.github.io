@@ -1,4 +1,4 @@
-<svg viewBox="13.5 19.5 133.0 69.0" role="img" aria-label="Line drawing of a terminal window with a cursor and a few lines of text, and a footer along the bottom with three rows of small blocks, some of them filled in blue to show how much has been used">
+<svg preserveAspectRatio="xMidYMid meet" viewBox="13.5 19.5 133.0 69.0" role="img" aria-label="Line drawing of a terminal window with a cursor and a few lines of text, and a footer along the bottom with three rows of small blocks, some of them filled in blue to show how much has been used">
 <rect class="body" x="16" y="22" width="128" height="64" rx="6"/>
 <path class="ln thin" d="M16 33 H144"/>
 <path class="ln thin" d="M24 27.5 H48" opacity=".6"/>

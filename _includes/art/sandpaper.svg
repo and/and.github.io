@@ -1,4 +1,4 @@
-<svg viewBox="11.5 19.5 137.0 69.0" role="img" aria-label="Line drawing of a browser window in which a jagged line passes under a sanding block and comes out as a smooth blue line">
+<svg preserveAspectRatio="xMidYMid meet" viewBox="11.5 19.5 137.0 69.0" role="img" aria-label="Line drawing of a browser window in which a jagged line passes under a sanding block and comes out as a smooth blue line">
 <rect class="body" x="14" y="22" width="132" height="64" rx="6"/>
 <path class="ln thin" d="M14 34 H146"/>
 <circle class="ln thin" cx="22" cy="28" r="1.4"/><circle class="ln thin" cx="28" cy="28" r="1.4"/><circle class="ln thin" cx="34" cy="28" r="1.4"/>

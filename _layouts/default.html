@@ -200,6 +200,14 @@ pre code{padding:0;background:transparent;font-size:1em}
 .post-art .body{fill:var(--bg);stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .post-art .kib{fill:currentColor;stroke:none}
 @media (max-width:600px){.post-art{display:none}}
+.post-row{gap:24px}
+.post-row .post-art{margin-left:0;align-self:flex-start;margin-top:4px;height:4rem}
+.post-row.compact{gap:20px}
+.post-row.compact .post-art{width:5.5rem;height:3rem;margin:0 0 0 8px;align-self:center}
+.post-row.compact .post-art svg{margin-left:auto}
+.post-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:8px}
+.post-foot .post-meta{min-width:0;padding-top:0;font-size:.875rem;color:var(--muted)}
+.post-foot .post-topics{margin-top:0}
 /* ---- Front page: tool cards with a picture and where each one runs ---- */
 .section-note{max-width:var(--measure);margin:-4px 0 14px;font-size:1.0625rem;line-height:1.5;color:var(--muted)}
 .try-section + .try-section{padding-top:36px}

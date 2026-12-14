@@ -1,4 +1,4 @@
-<svg viewBox="7.5 29.8 145.0 58.7" role="img" aria-label="Line drawing of a wheel rolling along a road towards a pothole, with a blue location pin above the dip marking where it was reported">
+<svg preserveAspectRatio="xMidYMid meet" viewBox="7.5 29.8 145.0 58.7" role="img" aria-label="Line drawing of a wheel rolling along a road towards a pothole, with a blue location pin above the dip marking where it was reported">
 <circle class="body" cx="44" cy="62" r="14"/>
 <circle class="ln thin" cx="44" cy="62" r="4"/>
 <path class="ln" d="M10 76 H84 Q100 96 116 76 H150"/>

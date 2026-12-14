@@ -1,4 +1,4 @@
-<svg viewBox="9.5 21.5 143.0 65.0" role="img" aria-label="Line drawing of a panel of code on the left with one line highlighted in blue, and on the right three boxes joined by arrows, with a blue pointer aimed at the middle box">
+<svg preserveAspectRatio="xMidYMid meet" viewBox="9.5 21.5 143.0 65.0" role="img" aria-label="Line drawing of a panel of code on the left with one line highlighted in blue, and on the right three boxes joined by arrows, with a blue pointer aimed at the middle box">
 <rect class="body" x="12" y="24" width="56" height="60" rx="4"/>
 <rect class="tint" x="12" y="50" width="56" height="9"/>
 <path class="ln thin" d="M20 33 H44 M26 41.5 H56 M26 67 H50 M20 75.5 H40" opacity=".6"/>
