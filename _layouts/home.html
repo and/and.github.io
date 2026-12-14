@@ -5,47 +5,53 @@ layout: default
 <section class="hero">
   <h1 class="visually-hidden">{{ page.title | escape }}</h1>
   <p class="page-description">{{ content | strip_html | strip }}</p>
-  {%- assign topics = site.categories | sort %}
-  {%- if topics.size > 0 %}
-  <nav class="topic-index hero-topics" aria-label="Topics">
-    {%- for t in topics %}
-    <a href="{{ '/topics/' | relative_url }}#{{ t[0] | slugify }}">{{ t[0] }} <span>{{ t[1].size }}</span></a>
-    {%- endfor %}
-  </nav>
-  {%- endif %}
 </section>
 
-{%- if site.data.try.size > 0 %}
-<section class="try-section">
-  <h2 class="post-list-heading">Things to try</h2>
+{%- assign browser_tools = site.data.try | where: "kind", "browser" -%}
+{%- assign app_tools = site.data.try | where: "kind", "app" -%}
+
+{%- if browser_tools.size > 0 %}
+<section class="try-section" aria-labelledby="try-now">
+  <h2 class="post-list-heading" id="try-now">Try now, in your browser</h2>
+  <p class="section-note">Nothing to install. Each one opens and runs right here.</p>
   <ul class="try-grid">
-    {%- for t in site.data.try %}
-    <li><a class="try-card" href="{{ t.url | relative_url }}"><span class="try-name">{{ t.name }}</span><span class="try-line">{{ t.line }}</span></a></li>
+    {%- for t in browser_tools %}
+    {% include try-card.html t=t %}
     {%- endfor %}
   </ul>
 </section>
 {%- endif %}
 
-{%- assign pinned_posts = site.posts | where: "pinned", true -%}
-{%- if pinned_posts.size > 0 %}
-<section class="pinned-section">
-  <h2 class="post-list-heading">Pinned</h2>
-  <ul class="post-list">
-    {%- for post in pinned_posts -%}
-    {% include post-row.html post=post excerpt=true %}
-    {%- endfor -%}
+{%- if app_tools.size > 0 %}
+<section class="try-section" aria-labelledby="try-apps">
+  <h2 class="post-list-heading" id="try-apps">Apps to install</h2>
+  <p class="section-note">For your phone, your computer or your browser. Each page says how to get it.</p>
+  <ul class="try-grid">
+    {%- for t in app_tools %}
+    {% include try-card.html t=t %}
+    {%- endfor %}
   </ul>
 </section>
 {%- endif %}
 
 {%- if site.posts.size > 0 -%}
+  {%- assign pinned_posts = site.posts | where: "pinned", true -%}
   {%- assign regular_posts = site.posts | where_exp: "post", "post.pinned != true" -%}
+  {%- assign topics = site.categories | sort %}
 
-  <section class="posts-section">
-
-    {%- if regular_posts.size > 0 -%}
-    <h2 class="post-list-heading">Recent Posts</h2>
+  <section class="posts-section" aria-labelledby="notes">
+    <h2 class="post-list-heading" id="notes">Latest notes</h2>
+    {%- if topics.size > 0 %}
+    <nav class="topic-index hero-topics" aria-label="Topics">
+      {%- for t in topics %}
+      <a class="t-{{ t[0] | slugify }}" href="{{ '/topics/' | relative_url }}#{{ t[0] | slugify }}">{{ t[0] }} <span>{{ t[1].size }}</span></a>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
     <ul class="post-list">
+      {%- for post in pinned_posts -%}
+      {% include post-row.html post=post excerpt=true pinned=true %}
+      {%- endfor -%}
       {%- for post in regular_posts limit:10 -%}
       {% include post-row.html post=post excerpt=true %}
       {%- endfor -%}
@@ -54,7 +60,6 @@ layout: default
     <div class="more-posts">
       <a href="{{ "/archive/" | relative_url }}" class="more-link">All posts →</a>
     </div>
-    {%- endif -%}
     {%- endif -%}
   </section>
 {%- endif -%}

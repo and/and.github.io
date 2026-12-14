@@ -1,28 +1,74 @@
 # Things to try, shown at the top of the home page. Each card links straight to the tool.
-- name: Walkabi
-  line: A walking app that rings until you walk.
-  url: /utilities/walkabi/
-- name: Sandpaper
-  line: Small fixes for rough spots on websites.
-  url: /utilities/sandpaper/
-- name: Scattered Notes
-  line: Capture first, let the dashboard organise.
-  url: /scattered-notes/
-- name: Anchor
-  line: See where your attention really goes.
-  url: /utilities/anchor/
+#   kind:  browser = runs on this site, nothing to install; app = something you install
+#   topic: sets the card's colour (must be one of the site's topics)
+#   where: short labels shown on the card (what it is, or where it runs)
+#   img:   picture at the top of the card; fit: true shows the whole picture (phone screens)
+
 - name: memory.span
   line: How many digits can you hold in your head?
   url: /memory/
+  kind: browser
+  topic: games
+  where: [Game]
+  img: /portfolio/img/memory-span.webp
 - name: dsaviz
   line: Watch your Python run as boxes and arrows.
   url: /dsaviz/
-- name: Sand Timer
-  line: An hourglass on your Mac's desktop.
-  url: /utilities/sand-timer/
-- name: Battery Alert
-  line: An alarm when your phone is low or full.
-  url: /utilities/battery-alert/
+  kind: browser
+  topic: dsa
+  where: [Learning tool]
+  img: /portfolio/img/dsaviz.webp
 - name: Dots and Boxes
   line: Play a quick game against me.
   url: /about/
+  kind: browser
+  topic: games
+  where: [Game]
+  img: /assets/images/try/dots-and-boxes.webp
+
+- name: Walkabi
+  line: A walking app that rings until you walk.
+  url: /utilities/walkabi/
+  kind: app
+  topic: health
+  where: [iPhone, Android]
+  img: /portfolio/img/walkabi.webp
+  fit: true
+- name: Sandpaper
+  line: Small fixes for rough spots on websites.
+  url: /utilities/sandpaper/
+  kind: app
+  topic: utilities
+  where: [Chrome]
+  img: /portfolio/img/sandpaper.webp
+- name: Scattered Notes
+  line: Capture first, let the dashboard organise.
+  url: /scattered-notes/
+  kind: app
+  topic: utilities
+  where: [Mac, Windows, iPhone, Android]
+  img: /portfolio/img/scattered-notes.webp
+- name: Sand Timer
+  line: An hourglass on your Mac's desktop.
+  url: /utilities/sand-timer/
+  kind: app
+  topic: utilities
+  where: [Mac]
+  img: /portfolio/img/sand-timer.webp
+  fit: true
+- name: Battery Alert
+  line: An alarm when your phone is low or full.
+  url: /utilities/battery-alert/
+  kind: app
+  topic: utilities
+  where: [Android]
+  img: /portfolio/img/battery-alert.webp
+  fit: true
+- name: Anchor
+  line: See where your attention really goes.
+  url: /utilities/anchor/
+  kind: app
+  topic: utilities
+  where: [How I built it]
+  img: /portfolio/img/anchor.webp
+  fit: true
