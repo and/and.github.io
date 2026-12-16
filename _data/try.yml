@@ -5,6 +5,13 @@
 #   where: short labels shown on the card (what it is, or where it runs)
 #   img:   picture at the top of the card, cropped to 16:10 so it fills the frame
 
+- name: Pen Fight Club
+  line: Flick your pen. Knock theirs off the desk.
+  url: https://penfightclub.com
+  kind: browser
+  topic: games
+  where: [Game]
+  img: /assets/images/try/pen-fight-club.webp
 - name: memory.span
   line: How many digits can you hold in your head?
   url: /memory/
