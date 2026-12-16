@@ -9,25 +9,14 @@ layout: default
 
 {%- assign browser_tools = site.data.try | where: "kind", "browser" -%}
 {%- assign app_tools = site.data.try | where: "kind", "app" -%}
+{%- assign tools = app_tools | concat: browser_tools -%}
 
-{%- if browser_tools.size > 0 %}
-<section class="try-section" aria-labelledby="try-now">
-  <h2 class="post-list-heading" id="try-now">Try now, in your browser</h2>
-  <p class="section-note">Nothing to install. Each one opens and runs right here.</p>
+{%- if tools.size > 0 %}
+<section class="try-section" aria-labelledby="try">
+  <h2 class="post-list-heading" id="try">Things to try</h2>
+  <p class="section-note">Most are apps, and each page says how to get it. The last few run right here in your browser, with nothing to install.</p>
   <ul class="try-grid">
-    {%- for t in browser_tools %}
-    {% include try-card.html t=t %}
-    {%- endfor %}
-  </ul>
-</section>
-{%- endif %}
-
-{%- if app_tools.size > 0 %}
-<section class="try-section" aria-labelledby="try-apps">
-  <h2 class="post-list-heading" id="try-apps">Apps to install</h2>
-  <p class="section-note">For your phone, your computer or your browser. Each page says how to get it.</p>
-  <ul class="try-grid">
-    {%- for t in app_tools %}
+    {%- for t in tools %}
     {% include try-card.html t=t %}
     {%- endfor %}
   </ul>
