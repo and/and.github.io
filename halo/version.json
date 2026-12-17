@@ -1,13 +1,13 @@
 {
   "android": {
-    "version": "2.8.15",
-    "build": 45,
-    "notes": "Contact names are now always put back exactly as they were. A status that fails to send is retried, and logging out or deleting your account clears your status for everyone."
+    "version": "2.8.16",
+    "build": 46,
+    "notes": "The energy level now shows as its emoji only. Old \"Energy level\" text that was left in contact names is removed."
   },
   "ios": {
-    "version": "2.8.15",
-    "build": 48,
+    "version": "2.8.16",
+    "build": 49,
     "url": "itms-beta://",
-    "notes": "Contact names are now always put back exactly as they were. A status that fails to send is retried, and logging out or deleting your account clears your status for everyone."
+    "notes": "The energy level now shows as its emoji only. Old \"Energy level\" text that was left in contact names is removed."
   }
 }
