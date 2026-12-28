@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="xMidYMid meet" viewBox="11.5 15.5 145.0 73.0" role="img" aria-label="Line drawing of a phone with blue sound waves coming out of it, next to a plate with a mound of rice, a pool of dal shaded blue and three broccoli florets, with steam rising">
+<!-- phone on a voice call -->
+<rect class="body" x="14" y="26" width="28" height="56" rx="6"/>
+<path class="ln thin" d="M24.5 30.5 H31.5"/>
+<path class="water" d="M21 50 V58 M24.5 45 V63 M28 49 V59 M31.5 43 V65 M35 50 V58"/>
+<path class="water thin" d="M47 47 q4 7 0 14 M52 43 q7 11 0 22"/>
+<!-- plate -->
+<ellipse class="body" cx="110" cy="66" rx="44" ry="18"/>
+<ellipse class="ln thin" cx="110" cy="65" rx="35" ry="12.5" opacity=".6"/>
+<!-- dal -->
+<path class="tint-strong" d="M80 65 q0 -8 12 -9 q12 -1 14 6 q2 8 -4 12 q-10 2 -17 -2 q-5 -3 -5 -7 Z"/>
+<path class="water thin" d="M80 65 q0 -8 12 -9 q12 -1 14 6 q2 8 -4 12 q-10 2 -17 -2 q-5 -3 -5 -7 Z"/>
+<path class="water thin" d="M86 65 q3 -2 6 0 t6 0"/>
+<!-- rice -->
+<path class="body" d="M97 57 q2 -15 14 -15 q12 0 14 15 q-14 5 -28 0 Z"/>
+<path class="ln thin" d="M104 51 l3 -1.5 M110 47 l3 1 M114 53 l3 -1.5 M108 55 l3 .8 M119 51 l1.5 2.4"/>
+<!-- broccoli -->
+<path class="body" d="M118 74 v-5 q-5 0 -4.5 -4 q.5 -3 3.5 -3 q1 -4 5 -3.5 q4 .2 4 3.5 q3.5 .5 3 4 q-.6 3 -5 3 v5 q-3 1.4 -6 0 Z"/>
+<path class="body" d="M133 70 v-4 q-4 0 -3.7 -3.4 q.4 -2.6 3 -2.6 q1 -3.4 4 -3 q3.4 .2 3.4 3 q3 .4 2.6 3.4 q-.5 2.6 -4.3 2.6 v4 q-2.4 1.2 -5 0 Z"/>
+<!-- steam -->
+<path class="water thin" d="M100 36 q-4 -4 0 -8 q4 -4 0 -8 M111 36 q-4 -4 0 -8 q4 -4 0 -8 M122 36 q-4 -4 0 -8 q4 -4 0 -8"/>
+</svg>
