@@ -9,7 +9,7 @@ excerpt: "I create beautiful plans and then end up not implementing them. This i
 
 In November I started working with a health coach, who asked me for three things: walk 10,000 steps a day, follow a diet plan, and do strength training.
 
-I failed at the steps spectacularly. The step plan started on November 20, and in the first 17 days I reached 10,000 only once. Three goals at once were too many, so I picked one and started there. I built Walkabi, a walking app that plans walks into my day and keeps notifying me until I start walking. I made the first version on December 7, and I crossed 10,000 steps that same day. From then to December 23, I fell short on only two days. The app is still in beta in all the app stores, but goal one is on autopilot.
+I failed at the steps spectacularly. The step plan started on November 20, and in the first 17 days I reached 10,000 only once. Three goals at once were too many, so I picked one and started there. I built [Walkabi](https://and.github.io/utilities/walkabi/), a walking app that plans walks into my day and keeps notifying me until I start walking. I made the first version on December 7, and I crossed 10,000 steps that same day. From then to December 23, I fell short on only two days. The app is still in beta in all the app stores, but goal one is on autopilot.
 
 <figure>
   <img src="{{ "/assets/images/dinner-with-claude-duet/steps-chart.jpg" | relative_url }}" width="480" alt="Apple Health bar chart of daily steps from November 20 to December 20, 2026. Most days are under 5,000 until December 6, then most are above 10,000." loading="lazy">
