@@ -52,7 +52,7 @@ Once it was connected, Claude Duet used the Instamart MCP to look up my whole li
 
 - **“Show me the list.”** I got all 15 with quantities and prices.
 - **“Remove curd and eggs.”** Done. The other 13 went into the cart.
-- **“Do you have tofu from Akshayakalpa?”** No, only paneer from them. The closest organic tofu was ₹252 for two packs, against ₹130 for the one in my cart. I kept the cheaper one, Milky Mist.
+- **“Do you have tofu from Akshayakalpa?”** No, only paneer from them. The closest organic tofu was ₹252 for two packs, against ₹130 for the one in my cart. I kept that one, Milky Mist.
 
 <figure>
   <img src="{{ "/assets/images/dinner-with-claude-duet/instamart-cart.jpg" | relative_url }}" width="300" alt="The Instamart cart inside Claude Duet, from French beans to lemons, with 559 rupees to pay" loading="lazy">
@@ -67,7 +67,6 @@ In hands-free voice mode, I was on a call with Claude Duet, the way I would be w
 
 - **My hands were free.** After I spread the oily vegetables on the tray, my hands were covered in oil. I could still ask what to do next.
 - **I could cut in.** When it gave me too much at once, I stopped it and asked it to slow down.
-- **I could ask a follow-up without explaining again.** “How much garlic?” Then “Why do we crush it?” Then “Should I keep that outer layer?” It knew we were still on the garlic for the dal.
 - **I could show it things.** I sent a photo of the tray, and it noticed the paper hanging over the front. Loose paper can catch fire if it touches the heating rods, so it told me to fold it in or trim it.
 - **It could manage multiple contexts.** I did not stop working on Walkabi just because I was cooking. The app came up five times, and Claude Duet did not lose track of the food. While it was looking up step trackers, it asked me: “While that runs, has the 10 minutes on the cooker passed?”
 
@@ -75,6 +74,36 @@ In hands-free voice mode, I was on a call with Claude Duet, the way I would be w
   <img src="{{ "/assets/images/dinner-with-claude-duet/tray.jpg" | relative_url }}" alt="A tray of raw broccoli, mushrooms, capsicum and tofu in the oven, with baking paper hanging over the front" loading="lazy">
   <figcaption>5:53 PM. Just before I closed the oven door. Look at the paper hanging over the front.</figcaption>
 </figure>
+
+<style>
+  /* Short dialogues: speaker names in bold, Claude Duet's in the site's accent colour. */
+  .post-content .talk { color: var(--text); margin-bottom: 26px; }
+  .post-content .talk p { margin-bottom: 6px; }
+  .post-content .talk p + .me { margin-top: 14px; }
+  .post-content .talk .duet strong { color: var(--accent); }
+</style>
+
+I could ask a follow-up without explaining again. It knew we were still on the garlic for the dal:
+
+<blockquote class="talk">
+<p class="me"><strong>Me:</strong> How much garlic?</p>
+<p class="duet"><strong>Claude Duet:</strong> One or two cloves, crushed.</p>
+<p class="me"><strong>Me:</strong> Why do we crush it?</p>
+<p class="duet"><strong>Claude Duet:</strong> Crushing breaks it open, so the flavour gets out into the dal. A whole clove just stays mild.</p>
+<p class="me"><strong>Me:</strong> Should I keep that outer layer or remove it?</p>
+<p class="duet"><strong>Claude Duet:</strong> Take the papery skin off. Press the clove under the flat side of your knife and it slips right off. That crushes it too.</p>
+</blockquote>
+
+When I asked if it was bluffing about hing, it checked and gave me a more careful answer:
+
+<blockquote class="talk">
+<p class="me"><strong>Me:</strong> Why do we add hing?</p>
+<p class="duet"><strong>Claude Duet:</strong> It adds a savoury, oniony kind of flavour. And it’s traditionally used with dal because it helps with gas from lentils.</p>
+<p class="me"><strong>Me:</strong> But if it’s for the gas, then it’s not about the flavour, right?</p>
+<p class="duet"><strong>Claude Duet:</strong> Fair point. It’s really both. And honestly, the gas benefit is more tradition than proven.</p>
+<p class="me"><strong>Me:</strong> Can you verify it? Or are you just bluffing?</p>
+<p class="duet"><strong>Claude Duet:</strong> Fair to ask. I checked, and I was partly right. The evidence is limited to preliminary studies, often on small samples. So it likely helps a bit, just not well proven.</p>
+</blockquote>
 
 At one point I asked: “Are you feeling tired of me?” It said: “Not at all. Cooking step by step is exactly how you learn. Keep the questions coming.”
 
