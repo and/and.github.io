@@ -30,15 +30,15 @@ Claude Duet told me to start heating the oven, and I had to point out that I had
 
 So I asked: **“Can you connect to Blinkit or Zomato or any other quick commerce apps?”** Partly.
 
-- Swiggy Instamart has an official connector, the Instamart MCP server. It was not in Claude Duet’s own list, so I had to add it myself. MCP is an open standard for connecting AI apps to other services.
+- Swiggy Instamart has an official connector, the Instamart MCP server. It was not in Claude Duet’s own list, so I had to add it myself.
 - Zomato can be connected, but it is for restaurant food, not groceries.
 - For Blinkit, Claude Duet found only unofficial connectors and said to avoid signing in through those.
 
-I said: **“Give me the URL.”** Claude Duet gave me the Instamart address from Swiggy’s own setup page. Adding it took about a minute:
+I said: **“Give me the URL.”** Claude Duet gave me the Instamart MCP address from Swiggy’s own setup page: `https://mcp.swiggy.com/im`. Adding it took about a minute:
 
 1. Open **Settings**, then **Plugins** (or **Connections**).
 2. Tap **Add custom connector** and name it Instamart.
-3. Paste the MCP server address from Swiggy’s setup page.
+3. Paste the address above.
 4. Sign in with the phone number on the Swiggy account, and the code it sends.
 
 <figure>
@@ -142,7 +142,7 @@ Not as close as I had planned.
 
 Most of the difference was the dal, which was not in the coach’s dinner at all. Over the whole day I was still under the plan: about 95 g of protein against 100 g, and about 1,510 calories against 1,935. The numbers for my dinner and my day are Claude Duet’s estimates, and my coach has not checked them.
 
-I got my steps done too. I was at 10,530 by 10:35 PM, and I published beta version 0.6.0 of Walkabi at midnight.
+I got my steps done too. I was at 10,530 by 10:35 PM, and I published [beta version 0.6.0](https://walkabi.com/releases/) of Walkabi at midnight.
 
 ## What I learned about cooking with an AI
 
