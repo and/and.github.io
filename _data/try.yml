@@ -63,7 +63,7 @@
   where: [Mac]
   img: /portfolio/img/sand-timer.webp
 - name: Battery Alert
-  line: An alarm when your phone is low or full.
+  line: For people who forget to charge.
   url: /utilities/battery-alert/
   kind: app
   topic: utilities
